@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdbool.h>
 #include "./common.h"
 
 #define STR(x) #x
@@ -20,12 +21,7 @@ enum value_type
     X_MACRO(add,        +,          2)\
     X_MACRO(sub,        -,          2)\
     X_MACRO(mul,        *,          2)\
-    X_MACRO(div,        /,          2)\
-    X_MACRO(pow,        ^,          2)\
-    X_MACRO(log,        log,        2)\
-    X_MACRO(ln,         ln,         1)\
-    X_MACRO(sin,        sin,        1)\
-    X_MACRO(cos,        cos,        1)
+    X_MACRO(div,        /,          2)
 
 #define STR(x) #x
   //X_MACRO(name,   program_form, argc)
@@ -33,8 +29,10 @@ enum value_type
     X_MACRO(if,         if,         1)\
     X_MACRO(else,       else,       1)\
     X_MACRO(equal,      =,          2)\
-    X_MACRO(while,      while,      1)
+    X_MACRO(while,      while,      1)\
+    X_MACRO(variable,   w,          2)
 
+    
 enum math_operations
 {
     #define X_MACRO(name, program_form, argc) math_op_##name,

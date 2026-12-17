@@ -1,6 +1,6 @@
 #include "../include/common.h"
 
-
+#define $(...) (std::cout << #__VA_ARGS__ << " = " << (__VA_ARGS__) << std::endl, (__VA_ARGS__)) 
 
 void *safe_calloc(size_t count, size_t size)
 {

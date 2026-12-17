@@ -12,6 +12,6 @@ FILE *PrintErrorToLog(const char *str)
     if(file == NULL)
         file = fopen(LOG_FILE_NAME, "w");
     
-    fprintf(file, str);
+    fprintf(file, "%s", str);
     return file;
 }
