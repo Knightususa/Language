@@ -6,18 +6,18 @@ splines = line
 
 
 	node [fillcolor = "#78a5728b"]
-	2984509193456 [label = "{<type> OP  | <value> -}", color = "#18afeb"]
-	2984509193648 [label = "{<type> OP  | <value> *}", color = "#18afeb"]
-	2984509192688 [label = "{<type> OP  | <value> +}", color = "#18afeb"]
-	2984509192064 [label = "{<type> VAR | <value> a}", color = "#ffffff"]
-	2984509192208 [label = "{<type> NUM | <value> 5}", color = "#a33030"]
-	2984509193744 [label = "{<type> NUM | <value> 9}", color = "#a33030"]
-	2984509192160 [label = "{<type> VAR | <value> b}", color = "#ffffff"]
+	2319242251920 [label = "{<type> OP  | <value> \if}", color = "#18afeb"]
+	2319242251776 [label = "{<type> OP  | <value> \>}", color = "#18afeb"]
+	2319242250864 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
+	2319242250960 [label = "{<type> VAR | <value> \b}", color = "#ffffff"]
+	2319242251056 [label = "{<type> OP  | <value> \w}", color = "#18afeb"]
+	2319242250192 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
+	2319242251824 [label = "{<type> NUM | <value> 4}", color = "#a33030"]
 
-	2984509193456 -> 2984509193648
-	2984509193456 -> 2984509192160
-	2984509193648 -> 2984509192688
-	2984509193648 -> 2984509193744
-	2984509192688 -> 2984509192064
-	2984509192688 -> 2984509192208
+	2319242251920 -> 2319242251776
+	2319242251920 -> 2319242251056
+	2319242251776 -> 2319242250864
+	2319242251776 -> 2319242250960
+	2319242251056 -> 2319242250192
+	2319242251056 -> 2319242251824
 }

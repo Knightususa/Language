@@ -37,8 +37,8 @@ token_t *SplitOnTokens(const char *str)
     while(true)
     {
         token_t *token = NULL;
-        bool is_space_or_comments = Skip_spaces_and_comments(str, &p);
         bool is_crlf = Skip_crlf(str, &p, &line);
+        bool is_space_or_comments = Skip_spaces_and_comments(str, &p);
         if((token = ParserLangOp(str, &p, &index, &line)) != NULL)
         {
             CHAIN_TOKENS(first_token, prev_token, token);
@@ -148,6 +148,7 @@ token_t *ParserLangOp(const char *str, int *p, int *index, int *line)
         (*p) += strlen(#program_form);\
     }
 
+    //TODO циклы strnlen, которые можно вычислить на этапе компиляции O(0)
     LANG_OP_LIST(X_MACRO)
     #undef X_MACRO
 
@@ -198,6 +199,8 @@ token_t *ParserNumber(const char *str, int *p, int *index, int *line)
     yaissert(index);
     yaissert(line);
     
+    //TODO strtod
+
     if('0' <= str[*p] && str[*p] <= '9')
     {
         double res = 0;
@@ -255,7 +258,7 @@ token_t *ParserVar(const char *str, int *p, int *index, int *line)
     (*index)++;
     return token;
 }
-
+// вайбкод->
 const char *GetMathOpName(math_operations operation)
 {
     switch(operation)
@@ -270,7 +273,7 @@ const char *GetMathOpName(math_operations operation)
     }
 }
 
-
+//TODO капипаст
 const char *GetLangOpName(lang_operations operation)
 {
     switch(operation)
@@ -285,7 +288,7 @@ const char *GetLangOpName(lang_operations operation)
     }
 }
 
-void PrintTokensChain(token_t *token)
+void PrintTokensChain(token_t *token) //TODO const
 {
     if(token == NULL)
         return;

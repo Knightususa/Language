@@ -16,23 +16,29 @@ enum value_type
     lang_op
 };
 
-  //X_MACRO(name,   program_form, argc)
+  //        name    program_form   argc
+
 #define MATH_OP_LIST(X_MACRO)\
     X_MACRO(add,        +,          2)\
     X_MACRO(sub,        -,          2)\
     X_MACRO(mul,        *,          2)\
     X_MACRO(div,        /,          2)\
-    X_MACRO(brkt1,      {,          1)\
-    X_MACRO(brkt2,      },          1)
+    X_MACRO(brkt1,      {,          0)\
+    X_MACRO(brkt2,      },          0)\
+    X_MACRO(equal,      ==,         2)\
+    X_MACRO(less_eq,    <=,         2)\
+    X_MACRO(more_eq,    >=,         2)\
+    X_MACRO(less,       <,          2)\
+    X_MACRO(more,       >,          2)
 
 #define STR(x) #x
-  //X_MACRO(name,   program_form, argc)
+  //        name    program_form   argc
 #define LANG_OP_LIST(X_MACRO)\
-    X_MACRO(if,         if,         1)\
+    X_MACRO(if,         if,         2)\
     X_MACRO(else,       else,       1)\
-    X_MACRO(equal,      =,          2)\
-    X_MACRO(while,      while,      1)\
-    X_MACRO(variable,   w,          2)
+    X_MACRO(while,      while,      2)\
+    X_MACRO(assign,     =,          2)\
+    X_MACRO(init,       w,          2)
 
     
 enum math_operations

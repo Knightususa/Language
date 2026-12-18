@@ -66,21 +66,21 @@ void WriteMathNodes(FILE *file, const node_t *tree)
 
         case var:
         {
-            fprintf(file, "\t%lli [label = \"{<type> VAR | <value> %s}\", color = \"#ffffff\"]\n", (long long int)tree, tree->val.val.var);
+            fprintf(file, "\t%lli [label = \"{<type> VAR | <value> \\%s}\", color = \"#ffffff\"]\n", (long long int)tree, tree->val.val.var);
             break;
         }
 
         case math_op:
         {
             const char *op_name = GetMathOpName(tree->val.val.math_op);
-            fprintf(file, "\t%lli [label = \"{<type> OP  | <value> %s}\", color = \"#18afeb\"]\n", (long long int)tree, op_name);
+            fprintf(file, "\t%lli [label = \"{<type> OP  | <value> \\%s}\", color = \"#18afeb\"]\n", (long long int)tree, op_name);
             break;
         }
 
         case lang_op:
         {
             const char *op_name = GetLangOpName(tree->val.val.lang_op);
-            fprintf(file, "\t%lli [label = \"{<type> OP  | <value> %s}\", color = \"#18afeb\"]\n", (long long int)tree, op_name);
+            fprintf(file, "\t%lli [label = \"{<type> OP  | <value> \\%s}\", color = \"#18afeb\"]\n", (long long int)tree, op_name);
             break;
         }
 
