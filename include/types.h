@@ -12,42 +12,30 @@ enum value_type
 {
     num,
     var,
-    math_op,
     lang_op
 };
 
-  //        name    program_form   argc
-
-#define MATH_OP_LIST(X_MACRO)\
-    X_MACRO(add,        +,          2)\
-    X_MACRO(sub,        -,          2)\
-    X_MACRO(mul,        *,          2)\
-    X_MACRO(div,        /,          2)\
-    X_MACRO(brkt1,      {,          0)\
-    X_MACRO(brkt2,      },          0)\
-    X_MACRO(equal,      ==,         2)\
-    X_MACRO(less_eq,    <=,         2)\
-    X_MACRO(more_eq,    >=,         2)\
-    X_MACRO(less,       <,          2)\
-    X_MACRO(more,       >,          2)
-
 #define STR(x) #x
-  //        name    program_form   argc
-#define LANG_OP_LIST(X_MACRO)\
-    X_MACRO(if,         if,         2)\
-    X_MACRO(else,       else,       1)\
-    X_MACRO(while,      while,      2)\
-    X_MACRO(assign,     =,          2)\
-    X_MACRO(init,       w,          2)
 
-    
-enum math_operations
-{
-    #define X_MACRO(name, program_form, argc) math_op_##name,
-    MATH_OP_LIST(X_MACRO) 
-    math_op_count,
-    #undef X_MACRO
-};
+  //        name    program_form   argc
+
+#define LANG_OP_LIST(X_MACRO)\
+    X_MACRO(add,        +,      )\
+    X_MACRO(sub,        -,      )\
+    X_MACRO(mul,        *,      )\
+    X_MACRO(div,        /,      )\
+    X_MACRO(brkt1,      {,      )\
+    X_MACRO(brkt2,      },      )\
+    X_MACRO(equal,      ==,     )\
+    X_MACRO(less_eq,    <=,     )\
+    X_MACRO(more_eq,    >=,     )\
+    X_MACRO(less,       <,      )\
+    X_MACRO(more,       >,      )\
+    X_MACRO(if,         if,     )\
+    X_MACRO(else,       else,   )\
+    X_MACRO(while,      while,  )\
+    X_MACRO(assign,     =,      )\
+    X_MACRO(init,       w,      )
 
 enum lang_operations
 {
@@ -60,7 +48,6 @@ enum lang_operations
 union values
 {
     uint64_t raw;
-    math_operations math_op;
     lang_operations lang_op;
     const char *var;
     double num;
@@ -82,7 +69,7 @@ struct node_t
 
 struct token_t
 {
-    int index;
+    int column;
     int line;
     node_t *node_p;
     token_t *next;

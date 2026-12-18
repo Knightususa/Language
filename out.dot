@@ -6,18 +6,46 @@ splines = line
 
 
 	node [fillcolor = "#78a5728b"]
-	2319242251920 [label = "{<type> OP  | <value> \if}", color = "#18afeb"]
-	2319242251776 [label = "{<type> OP  | <value> \>}", color = "#18afeb"]
-	2319242250864 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
-	2319242250960 [label = "{<type> VAR | <value> \b}", color = "#ffffff"]
-	2319242251056 [label = "{<type> OP  | <value> \w}", color = "#18afeb"]
-	2319242250192 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
-	2319242251824 [label = "{<type> NUM | <value> 4}", color = "#a33030"]
+	2392995028544 [label = "{<type> OP  | <value> \while}", color = "#18afeb"]
+	2392995039152 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
+	2392995029168 [label = "{<type> OP  | <value> \if}", color = "#18afeb"]
+	2392995028400 [label = "{<type> OP  | <value> \if}", color = "#18afeb"]
+	2392995028928 [label = "{<type> OP  | <value> \>}", color = "#18afeb"]
+	2392995039776 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
+	2392995040064 [label = "{<type> VAR | <value> \b}", color = "#ffffff"]
+	2392995028880 [label = "{<type> OP  | <value> \w}", color = "#18afeb"]
+	2392995040112 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
+	2392995029936 [label = "{<type> OP  | <value> \+}", color = "#18afeb"]
+	2392995040304 [label = "{<type> NUM | <value> 4}", color = "#a33030"]
+	2392995040400 [label = "{<type> NUM | <value> 3}", color = "#a33030"]
+	2392995029456 [label = "{<type> OP  | <value> \if}", color = "#18afeb"]
+	2392995028976 [label = "{<type> OP  | <value> \>}", color = "#18afeb"]
+	2392995039536 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
+	2392995040688 [label = "{<type> VAR | <value> \b}", color = "#ffffff"]
+	2392995028496 [label = "{<type> OP  | <value> \w}", color = "#18afeb"]
+	2392995040832 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
+	2392995029792 [label = "{<type> OP  | <value> \+}", color = "#18afeb"]
+	2392995039632 [label = "{<type> NUM | <value> 4}", color = "#a33030"]
+	2392995039728 [label = "{<type> NUM | <value> 3}", color = "#a33030"]
 
-	2319242251920 -> 2319242251776
-	2319242251920 -> 2319242251056
-	2319242251776 -> 2319242250864
-	2319242251776 -> 2319242250960
-	2319242251056 -> 2319242250192
-	2319242251056 -> 2319242251824
+	2392995028544 -> 2392995039152
+	2392995028544 -> 2392995029168
+	2392995029168 -> 2392995028400
+	2392995029168 -> 2392995029456
+	2392995028400 -> 2392995028928
+	2392995028400 -> 2392995028880
+	2392995028928 -> 2392995039776
+	2392995028928 -> 2392995040064
+	2392995028880 -> 2392995040112
+	2392995028880 -> 2392995029936
+	2392995029936 -> 2392995040304
+	2392995029936 -> 2392995040400
+	2392995029456 -> 2392995028976
+	2392995029456 -> 2392995028496
+	2392995028976 -> 2392995039536
+	2392995028976 -> 2392995040688
+	2392995028496 -> 2392995040832
+	2392995028496 -> 2392995029792
+	2392995029792 -> 2392995039632
+	2392995029792 -> 2392995039728
 }

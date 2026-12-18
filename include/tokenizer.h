@@ -7,8 +7,6 @@
 
 const int var_max_name_len = 64;
 
-token_t *CreateToken(value_t value, int index, int line);
-
 #define CHAIN_TOKENS(first_token, prev_token, token)\
 {\
     if(prev_token != NULL)\
@@ -24,21 +22,28 @@ token_t *CreateToken(value_t value, int index, int line);
     }\
 }
 
+struct tokenizer_context
+{
+    const char *str;
+    int str_p;
+    int line_start;
+    int line;
+};
+
+token_t *CreateToken(value_t value, int column, int line);
 token_t *SplitOnTokens(const char *str);
 
-const char *GetMathOpName(math_operations operation);
 const char *GetLangOpName(lang_operations operation);
 
-token_t *ParserLangOp(const char *str, int *p, int *index, int *line);
-token_t *ParserMathOp(const char *str, int *p, int *index, int *line);
-token_t *ParserNumber(const char *str, int *p, int *index, int *line);
-token_t *ParserVar(const char *str, int *p, int *index, int *line);
+token_t *ParserLangOp(tokenizer_context *context);
+token_t *ParserNumber(tokenizer_context *context);
+token_t *ParserVar(tokenizer_context *context);
 
-bool Skip_crlf(const char *str, int *p, int *line);
-bool Skip_spaces_and_comments(const char *str, int *p);
-bool Skip_spaces(const char *str, int *p);
-bool Skip_comments(const char *str, int *p);
+bool Skip_crlf(tokenizer_context *context);
+bool Skip_spaces_and_comments(tokenizer_context *context);
+bool Skip_spaces(tokenizer_context *context);
+bool Skip_comments(tokenizer_context *context);
 
-void PrintTokensChain(token_t *token);
+void PrintTokensChain(token_t * const token);
 
 #endif

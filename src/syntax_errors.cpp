@@ -5,7 +5,7 @@ FILE *SyntaxError(const char *str, const token_t *token) //TODO нейминг �
     yaissert(str);
     
     if(token != NULL)
-        printf(_RED "in line %i, index %i\n", token->line, token->index);
+        printf(_RED "in line %i, column %i\n", token->line, token->column);
     
     printf(_RED "%s\n" _RESET, str);
     return PrintErrorToLog(str);
