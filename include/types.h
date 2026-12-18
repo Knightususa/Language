@@ -21,7 +21,9 @@ enum value_type
     X_MACRO(add,        +,          2)\
     X_MACRO(sub,        -,          2)\
     X_MACRO(mul,        *,          2)\
-    X_MACRO(div,        /,          2)
+    X_MACRO(div,        /,          2)\
+    X_MACRO(brkt1,      {,          1)\
+    X_MACRO(brkt2,      },          1)
 
 #define STR(x) #x
   //X_MACRO(name,   program_form, argc)

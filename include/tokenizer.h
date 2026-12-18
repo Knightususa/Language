@@ -39,4 +39,6 @@ bool Skip_spaces_and_comments(const char *str, int *p);
 bool Skip_spaces(const char *str, int *p);
 bool Skip_comments(const char *str, int *p);
 
+void PrintTokensChain(token_t *token);
+
 #endif

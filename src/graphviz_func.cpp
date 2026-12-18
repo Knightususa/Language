@@ -1,6 +1,6 @@
 #include "../include/graphviz_func.h"
 
-void MkDotFileMathTree(char *file_name, const Tree_lang_t *tree)
+void MkDotFileMathTree(const char *file_name, const node_t *tree)
 {
     yaissert(file_name != NULL);
     
@@ -44,7 +44,7 @@ void WriteGraphSettings(FILE *file)
         "];\n\n");
 }
 
-void WriteMathTree(FILE *file, const Tree_lang_t *tree)
+void WriteMathTree(FILE *file, const node_t *tree)
 {
     fprintf(file, "\n\tnode [fillcolor = \"#78a5728b\"]\n");
     WriteMathNodes(file, tree);
@@ -53,31 +53,33 @@ void WriteMathTree(FILE *file, const Tree_lang_t *tree)
     WriteMathTreeChain(file, tree);
 }
 
-void WriteMathNodes(FILE *file, const Tree_lang_t *tree)
+void WriteMathNodes(FILE *file, const node_t *tree)
 {
     if(tree == NULL)
         return;
     
-    switch(tree->type)
+    switch(tree->val.type)
     {
         case num:
-            fprintf(file, "\t%lli [label = \"{<type> NUM | <value> %lg}\", color = \"#a33030\"]\n", (long long int)tree, tree->val.num);
+            fprintf(file, "\t%lli [label = \"{<type> NUM | <value> %lg}\", color = \"#a33030\"]\n", (long long int)tree, tree->val.val.num);
             break;
 
         case var:
         {
-            double GOLDEN_DEG = 137.50776405003785;
-            double t = tree->val.var * GOLDEN_DEG * M_PI / 180.0;
-            uint32_t color =  ((uint32_t)(127.5 * (1 + sin(2 * M_PI * t + 0.0))) << 16)
-                            | ((uint32_t)(127.5 * (1 + sin(2 * M_PI * t + 2.1))) <<  8)
-                            | ((uint32_t)(127.5 * (1 + sin(2 * M_PI * t + 4.2))));
-            fprintf(file, "\t%lli [label = \"{<type> VAR | <value> %c}\", color = \"#ffffff\", fontcolor = \"#%06x\"]\n", (long long int)tree, 'a' + tree->val.var, color);
+            fprintf(file, "\t%lli [label = \"{<type> VAR | <value> %s}\", color = \"#ffffff\"]\n", (long long int)tree, tree->val.val.var);
             break;
         }
 
-        case op:
+        case math_op:
         {
-            const char *op_name = GetOpName(tree->val.op);
+            const char *op_name = GetMathOpName(tree->val.val.math_op);
+            fprintf(file, "\t%lli [label = \"{<type> OP  | <value> %s}\", color = \"#18afeb\"]\n", (long long int)tree, op_name);
+            break;
+        }
+
+        case lang_op:
+        {
+            const char *op_name = GetLangOpName(tree->val.val.lang_op);
             fprintf(file, "\t%lli [label = \"{<type> OP  | <value> %s}\", color = \"#18afeb\"]\n", (long long int)tree, op_name);
             break;
         }
@@ -89,24 +91,7 @@ void WriteMathNodes(FILE *file, const Tree_lang_t *tree)
     WriteMathNodes(file, tree->right);
 }
 
-const char *GetOpName(Operations operation)
-{
-    switch(operation)
-    {
-        #define X_MACRO(name, program_form, argc)\
-        case op_##name:\
-            return STR(name);
-
-        OP_LIST(X_MACRO)
-        #undef X_MACRO
-
-        default:
-            printf("Invalid operation in GetOpName%i\n", operation);
-            return NULL;
-    }
-}
-
-void WriteMathTreeChain(FILE *file, const Tree_lang_t *tree)
+void WriteMathTreeChain(FILE *file, const node_t *tree)
 {
     if(tree == NULL || (tree->left == NULL && tree->right == NULL))
         return;
@@ -121,7 +106,7 @@ void WriteMathTreeChain(FILE *file, const Tree_lang_t *tree)
     WriteMathTreeChain(file, tree->right);
 }
 
-void CompileDotFile(char *inputFile, char *outputFile)
+void CompileDotFile(const char *inputFile, const char *outputFile)
 {
     char command[512];
 
@@ -154,7 +139,7 @@ void MkHTMLFileList(char *htmlFileName, char *imageFileName)
         "<head>\n"
         "    <meta charset=\"UTF-8\">\n"
         "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n"
-        "    <title>Tree_lang_t visualization</title>\n"
+        "    <title>node_t visualization</title>\n"
         "    <style>\n"
         "        body {\n"
         "            background-color: #5B8298;\n"
@@ -172,7 +157,7 @@ void MkHTMLFileList(char *htmlFileName, char *imageFileName)
         "    </style>\n"
         "</head>\n"
         "<body>\n"
-        "    <img src=\"%s\" alt=\"Tree_lang_t visualization\">\n"
+        "    <img src=\"%s\" alt=\"node_t visualization\">\n"
         "</body>\n"
         "</html>\n",
         imageFileName

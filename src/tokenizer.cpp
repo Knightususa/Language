@@ -1,55 +1,5 @@
 #include "../include/tokenizer.h"
 
-// int GetG0(const char *str)
-// {
-//     int p = 0;
-//     int val = GetN();
-//     if(str[p] != '$')
-//         SyntaxError("Expected $\n");
-//     p++;
-//     return val;
-// }
-
-// int GetN(const char *str, int *p)
-// {
-//     int val = 0;
-//     while('0' <= str[*p] && str[*p] <= '9')
-//     {
-//         val = val * 10 + str[*p] - '0';
-//         (*p)++;
-//     }
-// }
-
-// int GetE()
-// {
-//     int val = GetN();
-//     while(s[p] == '+' || s[p] == '-')
-//     {
-//         int op = s[p];
-//         p++;
-//         int val2 = GetN();
-//         if(op == '+')
-//             val += val2;
-//         else
-//             val -= val2;
-//     }
-//     return val;
-// }
-
-// int GetP()
-// {
-//     if(s[p] == '(')
-//     {
-//         p++;
-//         int val = GetE();
-//         assert(s[p] == ')');
-//         p++;
-//         return val;
-//     }
-//     else
-//         return GetN();
-// }
-
 token_t *CreateToken(value_t value, int index, int line)
 {
     token_t *token = (token_t *)safe_calloc(1, sizeof(token_t));
@@ -333,4 +283,38 @@ const char *GetLangOpName(lang_operations operation)
             printf(_RED "Invalid lang op %i\n" _RESET, operation);
             return NULL;
     }
+}
+
+void PrintTokensChain(token_t *token)
+{
+    if(token == NULL)
+        return;
+    
+    printf("|- line: %-3i index: %-4i ", token->line, token->index);
+    switch(token->node_p->val.type)
+    {
+        case lang_op:
+            printf("%-8s = \"%s\"\n", "lang_op", GetLangOpName(token->node_p->val.val.lang_op));
+            break;
+
+        case math_op:
+            printf("%-8s = \"%s\"\n", "math_op", GetMathOpName(token->node_p->val.val.math_op));
+            break;
+
+        case var:
+            printf("%-8s = \"%s\"\n", "var", token->node_p->val.val.var);   
+            break;
+
+        case num:
+            printf("%-8s = \"%lg\"\n", "num", token->node_p->val.val.num);
+            break;
+        
+        default:
+            printf(_RED "Unknown type of val.type %i\n" _RESET, token->node_p->val.type);
+            break;
+    }
+
+    if(token->next != NULL && token->next->line > token->line)
+        printf("|\n");
+    PrintTokensChain(token->next);
 }

@@ -1,0 +1,23 @@
+digraph G {
+splines = line
+	graph [bgcolor = "#5B8298"]
+	node [shape = record, fontname = "Consolas", style = "rounded, filled", height = 0.5, width = 1, color = "#86BBD8", fontcolor = "#E8F1F5", penwidth = 3]
+	edge [color = "#2F4858", fontcolor = "#2F4858", penwidth = 2, arrowsize = 0.6];
+
+
+	node [fillcolor = "#78a5728b"]
+	2984509193456 [label = "{<type> OP  | <value> -}", color = "#18afeb"]
+	2984509193648 [label = "{<type> OP  | <value> *}", color = "#18afeb"]
+	2984509192688 [label = "{<type> OP  | <value> +}", color = "#18afeb"]
+	2984509192064 [label = "{<type> VAR | <value> a}", color = "#ffffff"]
+	2984509192208 [label = "{<type> NUM | <value> 5}", color = "#a33030"]
+	2984509193744 [label = "{<type> NUM | <value> 9}", color = "#a33030"]
+	2984509192160 [label = "{<type> VAR | <value> b}", color = "#ffffff"]
+
+	2984509193456 -> 2984509193648
+	2984509193456 -> 2984509192160
+	2984509193648 -> 2984509192688
+	2984509193648 -> 2984509193744
+	2984509192688 -> 2984509192064
+	2984509192688 -> 2984509192208
+}
