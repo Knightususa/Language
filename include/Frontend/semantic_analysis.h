@@ -7,7 +7,6 @@
 struct namespace_t
 {
     const char *name;
-    size_t scope;
     namespace_t *next;
 };
 
@@ -27,6 +26,7 @@ node_t *Get_command(semantic_context *context);
 node_t *GetIf(semantic_context *context);
 node_t *GetWhile(semantic_context *context);
 node_t *GetInit(semantic_context *context);
+node_t *Get_assign(semantic_context *context);
 
 node_t *GetLessMoreEq(semantic_context *context);
 node_t *Get_add_sub(semantic_context *context);
@@ -39,8 +39,8 @@ node_t *Get_var    (semantic_context *context);
 char *MkErrorWithOp(const char *op_name, const char *text_before_op, const char *text_after_op);
 void Mk_dump_lang_error(lang_operations op, token_t * const token, const char *text1 = NULL, const char *text2 = NULL);
 
-bool CheckIfInNamespace(const char *var_name, namespace_t **namespaces, int *var_scope);
-void AddToNameSpace(const char *var_name, namespace_t ***namespaces, int cur_scope);
+bool CheckIfInNamespace(const char *var_name, namespace_t **namespaces);
+void AddToNameSpace(const char *var_name, namespace_t ***namespaces);
 void PrintNamespaces(namespace_t **namespaces);
 
 #endif

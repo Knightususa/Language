@@ -1,0 +1,49 @@
+digraph G {
+splines = line
+	graph [bgcolor = "#5B8298"]
+	node [shape = record, fontname = "Consolas", style = "rounded, filled", height = 0.5, width = 1, color = "#86BBD8", fontcolor = "#E8F1F5", penwidth = 3]
+	edge [color = "#2F4858", fontcolor = "#2F4858", penwidth = 2, arrowsize = 0.6];
+
+
+	node [fillcolor = "#78a5728b"]
+	1784769093632 [label = "{<type> OP  | <value> \_CONNECT_}", color = "#18afeb"]
+	1784769098608 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
+	1784769099520 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
+	1784769098944 [label = "{<type> NUM | <value> 5}", color = "#a33030"]
+	1784769093824 [label = "{<type> OP  | <value> \while}", color = "#18afeb"]
+	1784769100096 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
+	1784769094352 [label = "{<type> OP  | <value> \if}", color = "#18afeb"]
+	1784769099088 [label = "{<type> OP  | <value> \>}", color = "#18afeb"]
+	1784769100336 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
+	1784769098704 [label = "{<type> VAR | <value> \b}", color = "#ffffff"]
+	1784769094688 [label = "{<type> OP  | <value> \_CONNECT_}", color = "#18afeb"]
+	1784769099232 [label = "{<type> OP  | <value> \_CONNECT_}", color = "#18afeb"]
+	1784769099184 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
+	1784769100240 [label = "{<type> VAR | <value> \c}", color = "#ffffff"]
+	1784769099136 [label = "{<type> OP  | <value> \+}", color = "#18afeb"]
+	1784769099712 [label = "{<type> NUM | <value> 4}", color = "#a33030"]
+	1784769099040 [label = "{<type> NUM | <value> 3}", color = "#a33030"]
+	1784769093296 [label = "{<type> OP  | <value> \=}", color = "#18afeb"]
+	1784769098464 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
+	1784769099904 [label = "{<type> NUM | <value> 4}", color = "#a33030"]
+
+	1784769093632 -> 1784769098608
+	1784769093632 -> 1784769093824
+	1784769098608 -> 1784769099520
+	1784769098608 -> 1784769098944
+	1784769093824 -> 1784769100096
+	1784769093824 -> 1784769094352
+	1784769094352 -> 1784769099088
+	1784769094352 -> 1784769094688
+	1784769099088 -> 1784769100336
+	1784769099088 -> 1784769098704
+	1784769094688 -> 1784769099232
+	1784769094688 -> 1784769093296
+	1784769099232 -> 1784769099184
+	1784769099184 -> 1784769100240
+	1784769099184 -> 1784769099136
+	1784769099136 -> 1784769099712
+	1784769099136 -> 1784769099040
+	1784769093296 -> 1784769098464
+	1784769093296 -> 1784769099904
+}

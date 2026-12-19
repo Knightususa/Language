@@ -1,4 +1,4 @@
-#include "../include/graphviz_func.h"
+#include "../../include/Frontend/graphviz_func.h"
 
 void MkDotFileMathTree(const char *file_name, const node_t *tree)
 {

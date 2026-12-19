@@ -5,7 +5,7 @@ while { 1 }
 if{ a > b }
     { 
         var c = {4 + 3 } 
-        var a = 3
+        var a = 4
     }
 
 }

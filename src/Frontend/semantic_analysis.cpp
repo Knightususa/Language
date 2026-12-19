@@ -1,10 +1,9 @@
-#include "../include/semantic_analysis.h"
+#include "../../include/Frontend/semantic_analysis.h"
 
 #define TOKEN_TYPE      (context->token->node_p->val.type)
 #define LANG_VAL        (context->token->node_p->val.val.lang_op)
 #define NEXT_T          (context->token) = (context->token->next)
 #define TOKEN           (context->token)
-#define CUR_SCOPE       (context->cur_scope)
 #define NAMESPACES      (context->namespaces)
 
 #define CHECK_TOKEN(op, text1, text2)\
@@ -60,9 +59,11 @@ node_t *Get_commands(semantic_context *context) //TODO где const назуй!!
     node_t *left = Get_command(context);
     if(left == NULL) return NULL;
 
-    while(TOKEN != NULL
-          && TOKEN_TYPE == lang_op && LANG_VAL != lang_op_brkt2)
+    while(TOKEN != NULL)
     {
+        if(TOKEN_TYPE == lang_op && LANG_VAL == lang_op_brkt2)
+            break;
+            
         node_t *right = Get_command(context);
         left = MakeLangOp(lang_op_connect, left, right);
     }
@@ -75,40 +76,69 @@ node_t *Get_command(semantic_context *context)
 
     // $(TOKEN->node_p->val.type);
     // $(GetLangOpName(TOKEN->node_p->val.val.lang_op));
-    if(TOKEN_TYPE == lang_op) //TODO свюитч
+    switch(TOKEN_TYPE)
     {
-        switch(LANG_VAL)
+        case lang_op: //TODO свюитч
+            switch(LANG_VAL)
+            {
+                case lang_op_if:
+                    {
+                    NEXT_T;
+                    node_t *node_p = GetIf(context);
+                    return node_p;
+                    }
+
+                case lang_op_while:
+                    {
+                    NEXT_T;
+                    node_t *node_p = GetWhile(context);
+                    return node_p;
+                    }
+
+                case lang_op_init:
+                    {
+                    NEXT_T;
+                    node_t *node_p = GetInit(context);
+                    return node_p;
+                    }
+
+                default:
+                    return NULL;
+            }
+
+        case var:
         {
-            case lang_op_if:
-                {
-                NEXT_T;
-                node_t *node_p = GetIf(context);
-                return node_p;
-                }
-
-            case lang_op_while:
-                {
-                NEXT_T;
-                node_t *node_p = GetWhile(context);
-                return node_p;
-                }
-
-            case lang_op_init:
-                {
-                NEXT_T;
-                node_t *node_p = GetInit(context);
-                return node_p;
-                }
-
-            default:
-                return NULL;
+            if(TOKEN->next->node_p->val.type == lang_op && TOKEN->next->node_p->val.val.lang_op == lang_op_assign)
+                return Get_assign(context);
+            return Get_add_sub(context);
         }
+
+        case num:
+            return Get_add_sub(context);
+
+        default:
+            return NULL;
     }
-    else
+}
+
+node_t *Get_assign(semantic_context *context)
+{
+    yaissert(context);
+
+    if(!(TOKEN != NULL && TOKEN_TYPE == var))
     {
-        node_t *node = Get_add_sub(context);
-        return node;
+        SyntaxError("Expected varname for assignment", TOKEN);
+        return NULL;
     }
+    node_t *left = TOKEN->node_p;
+    NEXT_T;
+
+    CHECK_TOKEN(lang_op_assign, "Expected \"", "\" but not found");
+    NEXT_T;
+
+    node_t *right = Get_add_sub(context);
+    node_t *inner = MakeLangOp(lang_op_assign, left, right);
+    return inner;
 }
 
 node_t *GetIf(semantic_context *context)
@@ -118,7 +148,6 @@ node_t *GetIf(semantic_context *context)
     //TODO вотахел
     CHECK_TOKEN(lang_op_brkt1, "Expected \"", "\" for if conditions, but not found");
     NEXT_T;
-    CUR_SCOPE++;
     node_t *left = GetLessMoreEq(context);
 
     CHECK_TOKEN(lang_op_brkt2, "Expected \"", "\" for end if conditions, but not found");
@@ -131,7 +160,6 @@ node_t *GetIf(semantic_context *context)
     CHECK_TOKEN(lang_op_brkt2, "Expected \"", "\" for end if body, but not found");
     NEXT_T;
     node_t *inner = MakeLangOp(lang_op_if, left, right);
-    CUR_SCOPE--;
     return inner;
 }
 
@@ -141,7 +169,6 @@ node_t *GetWhile(semantic_context *context)
 
     CHECK_TOKEN(lang_op_brkt1, "Expected \"", "\" for while conditions, but not found");
     NEXT_T;
-    CUR_SCOPE++;
     node_t *left = GetLessMoreEq(context);
 
     CHECK_TOKEN(lang_op_brkt2, "Expected \"", "\" for end while conditions, but not found");
@@ -154,7 +181,6 @@ node_t *GetWhile(semantic_context *context)
     CHECK_TOKEN(lang_op_brkt2, "Expected \"", "\" for end while body, but not found");
     NEXT_T;
     node_t *inner = MakeLangOp(lang_op_while, left, right);
-    CUR_SCOPE--;
     return inner;
 }
 
@@ -169,15 +195,10 @@ node_t *GetInit(semantic_context *context)
     }
 
     const char *var_name = TOKEN->node_p->val.val.var;
-    int var_scope = -1;
-    if(CheckIfInNamespace(var_name, NAMESPACES, &var_scope))
+    if(CheckIfInNamespace(var_name, NAMESPACES))
     {
-        if(var_scope == CUR_SCOPE)
-        {
-            SyntaxError("Var with this name already exist", TOKEN);
-            return NULL;
-        }
-        SyntaxError("Shadowing declaration of var", TOKEN);
+        SyntaxError("Var with this name already exist", TOKEN);
+        return NULL;
     }
     node_t *left = TOKEN->node_p;
     NEXT_T;
@@ -186,9 +207,11 @@ node_t *GetInit(semantic_context *context)
     NEXT_T;
     node_t *right = Get_add_sub(context);
     node_t *node_p = MakeLangOp(lang_op_init, left, right);
+
     $(var_name);
     PrintNamespaces(NAMESPACES);
-    AddToNameSpace(var_name, &NAMESPACES, CUR_SCOPE);
+
+    AddToNameSpace(var_name, &NAMESPACES);
     return node_p;
 }
 
@@ -267,11 +290,9 @@ node_t *Get_brkt(semantic_context *context)
     {
         NEXT_T;
 
-        CUR_SCOPE++;
         node_t *inner = Get_command(context);
         CHECK_TOKEN(lang_op_brkt2, "Expected \"", "\" but not found");
 
-        CUR_SCOPE--;
         NEXT_T;
         return inner;
     }
@@ -354,7 +375,7 @@ void Mk_dump_lang_error(lang_operations op, token_t * const token, const char *t
     free(error_text);
 }
 
-bool CheckIfInNamespace(const char *var_name, namespace_t **namespaces, int *var_scope)
+bool CheckIfInNamespace(const char *var_name, namespace_t **namespaces)
 {
     yaissert(namespaces);
     
@@ -366,15 +387,12 @@ bool CheckIfInNamespace(const char *var_name, namespace_t **namespaces, int *var
         if(temp == NULL || temp->name == NULL)
             return false;
         if(strcmp(temp->name, var_name) == 0)
-        {
-            (*var_scope) = temp->scope;
             return true;
-        }
         temp = temp->next;
     }
 }
 
-void AddToNameSpace(const char *var_name, namespace_t ***namespaces, int cur_scope)
+void AddToNameSpace(const char *var_name, namespace_t ***namespaces)
 {
     if(namespaces == NULL)
         return;
@@ -402,7 +420,6 @@ void AddToNameSpace(const char *var_name, namespace_t ***namespaces, int cur_sco
     }
 
     new_var->name = var_name;
-    new_var->scope = cur_scope;
     new_var->next = NULL;
 
     if(temp != NULL)
@@ -428,7 +445,7 @@ void PrintNamespaces(namespace_t **namespaces)
             printf(_YELLOW "-----------------------------\n\n" _RESET);
             return;
         }
-        printf("|- scope:%-2lli, name:%s\n", temp->scope, temp->name);
+        printf("|-name: %s\n", temp->name);
         temp = temp->next;
     }
 }
