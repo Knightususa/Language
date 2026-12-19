@@ -1,10 +1,11 @@
+var a = 5
 while { 1 }
 {
 
 if{ a > b }
-    { w a = {4 + 3 } }
-
-if{ a > b }
-    { w a = {4 + 3 } }
+    { 
+        var c = {4 + 3 } 
+        var a = 3
+    }
 
 }

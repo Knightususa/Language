@@ -1,1 +1,1 @@
-Unexpected token "num" after expretion
+Shadowing declaration of var

@@ -141,10 +141,10 @@ token_t *ParserLangOp(tokenizer_context *context)
     lang_operations operation = lang_op_count;
 
     int delta = STR_P_T - LINE_START_T;
-    #define X_MACRO(name, program_form, argc)\
+    #define X_MACRO(name, program_form, is_essential)\
     {\
         int len = (int)strlen(#program_form);\
-        if (strncmp(STR_T + STR_P_T, #program_form, len) == 0)\
+        if (strncmp(STR_T + STR_P_T, #program_form, len) == 0 && is_essential)\
         {\
             operation = lang_op_##name;\
             STR_P_T += len;\
@@ -235,7 +235,7 @@ const char *GetLangOpName(lang_operations operation)
 {
     switch(operation)
     {
-        #define X_MACRO(name, program_form, argc) case lang_op_##name: return #program_form;
+        #define X_MACRO(name, program_form, is_essential) case lang_op_##name: return #program_form;
         LANG_OP_LIST(X_MACRO)
         #undef X_MACRO
         case lang_op_count:

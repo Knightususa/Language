@@ -6,46 +6,42 @@ splines = line
 
 
 	node [fillcolor = "#78a5728b"]
-	2392995028544 [label = "{<type> OP  | <value> \while}", color = "#18afeb"]
-	2392995039152 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
-	2392995029168 [label = "{<type> OP  | <value> \if}", color = "#18afeb"]
-	2392995028400 [label = "{<type> OP  | <value> \if}", color = "#18afeb"]
-	2392995028928 [label = "{<type> OP  | <value> \>}", color = "#18afeb"]
-	2392995039776 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
-	2392995040064 [label = "{<type> VAR | <value> \b}", color = "#ffffff"]
-	2392995028880 [label = "{<type> OP  | <value> \w}", color = "#18afeb"]
-	2392995040112 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
-	2392995029936 [label = "{<type> OP  | <value> \+}", color = "#18afeb"]
-	2392995040304 [label = "{<type> NUM | <value> 4}", color = "#a33030"]
-	2392995040400 [label = "{<type> NUM | <value> 3}", color = "#a33030"]
-	2392995029456 [label = "{<type> OP  | <value> \if}", color = "#18afeb"]
-	2392995028976 [label = "{<type> OP  | <value> \>}", color = "#18afeb"]
-	2392995039536 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
-	2392995040688 [label = "{<type> VAR | <value> \b}", color = "#ffffff"]
-	2392995028496 [label = "{<type> OP  | <value> \w}", color = "#18afeb"]
-	2392995040832 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
-	2392995029792 [label = "{<type> OP  | <value> \+}", color = "#18afeb"]
-	2392995039632 [label = "{<type> NUM | <value> 4}", color = "#a33030"]
-	2392995039728 [label = "{<type> NUM | <value> 3}", color = "#a33030"]
+	2468855546048 [label = "{<type> OP  | <value> \_CONNECT_}", color = "#18afeb"]
+	2468855545712 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
+	2468855435520 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
+	2468855435568 [label = "{<type> NUM | <value> 5}", color = "#a33030"]
+	2468855545952 [label = "{<type> OP  | <value> \while}", color = "#18afeb"]
+	2468855436624 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
+	2468855546432 [label = "{<type> OP  | <value> \if}", color = "#18afeb"]
+	2468855546000 [label = "{<type> OP  | <value> \>}", color = "#18afeb"]
+	2468855436384 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
+	2468855436768 [label = "{<type> VAR | <value> \b}", color = "#ffffff"]
+	2468855546336 [label = "{<type> OP  | <value> \_CONNECT_}", color = "#18afeb"]
+	2468855544896 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
+	2468855435904 [label = "{<type> VAR | <value> \c}", color = "#ffffff"]
+	2468855546384 [label = "{<type> OP  | <value> \+}", color = "#18afeb"]
+	2468855435376 [label = "{<type> NUM | <value> 4}", color = "#a33030"]
+	2468855435808 [label = "{<type> NUM | <value> 3}", color = "#a33030"]
+	2468855546144 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
+	2468855436144 [label = "{<type> VAR | <value> \a}", color = "#ffffff"]
+	2468855436240 [label = "{<type> NUM | <value> 3}", color = "#a33030"]
 
-	2392995028544 -> 2392995039152
-	2392995028544 -> 2392995029168
-	2392995029168 -> 2392995028400
-	2392995029168 -> 2392995029456
-	2392995028400 -> 2392995028928
-	2392995028400 -> 2392995028880
-	2392995028928 -> 2392995039776
-	2392995028928 -> 2392995040064
-	2392995028880 -> 2392995040112
-	2392995028880 -> 2392995029936
-	2392995029936 -> 2392995040304
-	2392995029936 -> 2392995040400
-	2392995029456 -> 2392995028976
-	2392995029456 -> 2392995028496
-	2392995028976 -> 2392995039536
-	2392995028976 -> 2392995040688
-	2392995028496 -> 2392995040832
-	2392995028496 -> 2392995029792
-	2392995029792 -> 2392995039632
-	2392995029792 -> 2392995039728
+	2468855546048 -> 2468855545712
+	2468855546048 -> 2468855545952
+	2468855545712 -> 2468855435520
+	2468855545712 -> 2468855435568
+	2468855545952 -> 2468855436624
+	2468855545952 -> 2468855546432
+	2468855546432 -> 2468855546000
+	2468855546432 -> 2468855546336
+	2468855546000 -> 2468855436384
+	2468855546000 -> 2468855436768
+	2468855546336 -> 2468855544896
+	2468855546336 -> 2468855546144
+	2468855544896 -> 2468855435904
+	2468855544896 -> 2468855546384
+	2468855546384 -> 2468855435376
+	2468855546384 -> 2468855435808
+	2468855546144 -> 2468855436144
+	2468855546144 -> 2468855436240
 }

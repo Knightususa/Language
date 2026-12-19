@@ -17,29 +17,30 @@ enum value_type
 
 #define STR(x) #x
 
-  //        name    program_form   argc
+  //        name    program_form    is_essential
 
 #define LANG_OP_LIST(X_MACRO)\
-    X_MACRO(add,        +,      )\
-    X_MACRO(sub,        -,      )\
-    X_MACRO(mul,        *,      )\
-    X_MACRO(div,        /,      )\
-    X_MACRO(brkt1,      {,      )\
-    X_MACRO(brkt2,      },      )\
-    X_MACRO(equal,      ==,     )\
-    X_MACRO(less_eq,    <=,     )\
-    X_MACRO(more_eq,    >=,     )\
-    X_MACRO(less,       <,      )\
-    X_MACRO(more,       >,      )\
-    X_MACRO(if,         if,     )\
-    X_MACRO(else,       else,   )\
-    X_MACRO(while,      while,  )\
-    X_MACRO(assign,     =,      )\
-    X_MACRO(init,       w,      )
+    X_MACRO(add,        +,              1)\
+    X_MACRO(sub,        -,              1)\
+    X_MACRO(mul,        *,              1)\
+    X_MACRO(div,        /,              1)\
+    X_MACRO(brkt1,      {,              1)\
+    X_MACRO(brkt2,      },              1)\
+    X_MACRO(equal,      ==,             1)\
+    X_MACRO(less_eq,    <=,             1)\
+    X_MACRO(more_eq,    >=,             1)\
+    X_MACRO(less,       <,              1)\
+    X_MACRO(more,       >,              1)\
+    X_MACRO(if,         if,             1)\
+    X_MACRO(else,       else,           1)\
+    X_MACRO(while,      while,          1)\
+    X_MACRO(assign,     =,              1)\
+    X_MACRO(init,       var,            1)\
+    X_MACRO(connect,    _CONNECT_,      0)
 
 enum lang_operations
 {
-    #define X_MACRO(name, program_form, argc) lang_op_##name,
+    #define X_MACRO(name, program_form, is_essential) lang_op_##name,
     LANG_OP_LIST(X_MACRO) 
     lang_op_count,
     #undef X_MACRO
