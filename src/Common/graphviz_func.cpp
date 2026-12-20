@@ -1,4 +1,4 @@
-#include "../../include/Frontend/graphviz_func.h"
+#include "../../include/Common/graphviz_func.h"
 
 void MkDotFileMathTree(const char *file_name, const node_t *tree)
 {
@@ -64,6 +64,7 @@ void WriteMathNodes(FILE *file, const node_t *tree)
             fprintf(file, "\t%lli [label = \"{<type> NUM | <value> %lg}\", color = \"#a33030\"]\n", (long long int)tree, tree->val.val.num);
             break;
 
+        case func:
         case var:
         {
             fprintf(file, "\t%lli [label = \"{<type> VAR | <value> \\%s}\", color = \"#ffffff\"]\n", (long long int)tree, tree->val.val.var);

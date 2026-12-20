@@ -1,6 +1,6 @@
 #include "../../include/Frontend/headers.h"
 
-int main(int argc, char **argv)
+int main()
 {
     const char *str = ReadFile("./in_files/test.txt");
     token_t *token = SplitOnTokens(str);

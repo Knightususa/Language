@@ -624,49 +624,43 @@ FILE *WriteNamespaceAST(char **namespaces, char *func_name)
     {
         if(namespaces[i] == NULL)
             break;
-        fprintf(file, "%s | %i\n", namespaces[i], i);
+        fprintf(file, "%i | %s\n", i, namespaces[i]);
     }
-    fprintf(file, "\n");
     return file;
 }
 
 void WriteAST(node_t *tree, FILE *file)
 {
     yaissert(file);
-    if(tree == NULL)
-        return;
         
     fprintf(file, "(");
-    switch(tree->val.type)
+    if(tree != NULL)
     {
-        case lang_op:
-            {
-            lang_operations op = tree->val.val.lang_op;
-            fprintf(file, "%s", GetLangOpName(op));
-
-            WriteAST(tree->left, file);
-
-            if(op == lang_op_define || op == lang_op_call)
+        switch(tree->val.type)
+        {
+            case lang_op:
+                {
+                lang_operations op = tree->val.val.lang_op;
+                fprintf(file, "%s", GetLangOpName(op));
+                WriteAST(tree->left, file);
+                WriteAST(tree->right, file);
+                }
+                break;
+            
+            case var:
                 fprintf(file, "{");
-
-            WriteAST(tree->right, file);
-
-            if(op == lang_op_define || op == lang_op_call)
+                fprintf(file, "%s", tree->val.val.var);
                 fprintf(file, "}");
-            }
-            break;
-        
-        case var:
-            fprintf(file, "%s", tree->val.val.var);
-            break;
-
-        case var_n:
-            fprintf(file, "[%i]", tree->val.val.var_number);
-            break;
-
-        case num:
-            fprintf(file, "%lg", tree->val.val.num);
-            break;
+                break;
+    
+            case var_n:
+                fprintf(file, "[%i]", tree->val.val.var_number);
+                break;
+    
+            case num:
+                fprintf(file, "%lg", tree->val.val.num);
+                break;
+        }
     }
     fprintf(file, ")");
 }

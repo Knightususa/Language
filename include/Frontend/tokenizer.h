@@ -5,8 +5,6 @@
 #include "./syntax_errors.h"
 #include "math.h"
 
-const int var_max_name_len = 64;
-
 #define CHAIN_TOKENS(first_token, prev_token, token)\
 {\
     if(prev_token != NULL)\

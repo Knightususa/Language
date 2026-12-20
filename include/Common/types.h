@@ -8,10 +8,16 @@
 
 #define STR(x) #x
 
+const int MAX_VAR_IN_NAMESPACE = 100;
+const char OUT_AST_FILENAME[] = "./out_files/ast_raw.txt";
+const int var_max_name_len = 64;
+const int MAX_N_FUNC = 50;
+
 enum value_type
 {
     num,
     var,
+    func,
     var_n,
     lang_op
 };

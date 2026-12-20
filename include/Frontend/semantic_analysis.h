@@ -4,9 +4,6 @@
 #include "./tokenizer.h"
 #include "./tree.h"
 
-const int MAX_VAR_IN_NAMESPACE = 100;
-const char OUT_AST_FILENAME[] = "./out_files/ast_raw.txt";
-
 struct semantic_context
 {
     token_t *token;
