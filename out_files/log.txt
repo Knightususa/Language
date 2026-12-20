@@ -1,3 +1,6 @@
-in line 8, column 13
-Var with this name already exist
+in line 19, column 19
+This var doesn't initialize
+
+in line 20, column 5
+Unexpected token "var" after expretion
 

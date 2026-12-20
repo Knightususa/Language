@@ -1,7 +1,7 @@
 #ifndef TOKENIZER_H
 #define TOKENIZER_H
 
-#include "./types.h"
+#include "../Common/types.h"
 #include "./syntax_errors.h"
 #include "math.h"
 

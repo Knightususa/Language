@@ -4,7 +4,10 @@
 #define LANG_VAL        (context->token->node_p->val.val.lang_op)
 #define NEXT_T          (context->token) = (context->token->next)
 #define TOKEN           (context->token)
-#define NAMESPACES      (context->namespaces)
+#define TOKEN_NEXT_TYPE (TOKEN->next->node_p->val.type)
+#define NEXT_LANG_VAL   (TOKEN->next->node_p->val.val.lang_op)
+#define NAMESPACES_VAR  (context->namespaces_var)
+#define NAMESPACES_FUNC (context->namespaces_func)
 
 #define CHECK_TOKEN(op, text1, text2)\
 if(!(TOKEN != NULL && TOKEN_TYPE == lang_op && LANG_VAL == op))\
@@ -28,11 +31,12 @@ node_t *GetG(token_t * const token_in)
 {
     yaissert(token_in);
 
-    namespace_t **namespaces = (namespace_t **)safe_calloc(1, sizeof(namespace_t *));
-    semantic_context context = {.token = token_in, .namespaces = namespaces, .cur_scope = 0};
-    node_t *root = Get_commands(&context);
-
-    PrintNamespaces(context.namespaces);
+    char **namespaces_var  = (char **)safe_calloc(MAX_VAR_IN_NAMESPACE, sizeof(char *));
+    char **namespaces_func = (char **)safe_calloc(MAX_VAR_IN_NAMESPACE, sizeof(char *));
+    semantic_context context = {.token = token_in, .namespaces_var = namespaces_var, .namespaces_func = namespaces_func, .cur_scope = 0};
+    node_t *root = Get_funcs(&context);
+    FILE *file = WriteNamespaceAST(NULL, NULL);
+    WriteAST(root, file);
     if(context.token != NULL)
     {
         value_type token_type = context.token->node_p->val.type;
@@ -50,6 +54,74 @@ node_t *GetG(token_t * const token_in)
         free(error_full_text);
     }
     return root;
+}
+
+node_t *Get_funcs(semantic_context *context)
+{
+    yaissert(context);
+
+    node_t *left = Get_func(context);
+    while(TOKEN != NULL && TOKEN_TYPE == lang_op && LANG_VAL == lang_op_define)
+    {
+        node_t *right = Get_func(context);
+        left = MakeLangOp(lang_op_connect, left, right);
+    }
+    return left;
+}
+
+node_t *Get_func(semantic_context *context)
+{
+    yaissert(context);
+
+    CHECK_TOKEN(lang_op_define, "Expected \"", "\" for define function but not found");
+    NEXT_T;
+
+    if(!(TOKEN != NULL && TOKEN_TYPE == var))
+    {
+        SyntaxError("Expected function name");
+        return NULL;
+    }
+
+    char *func_name = TOKEN->node_p->val.val.var;
+    node_t *name = TOKEN->node_p;
+    if(CheckIfInNamespace(func_name, NAMESPACES_FUNC))
+    {
+        SyntaxError("Function with this name already exist");
+        return NULL;
+    }
+    WriteNamespaceAST(NAMESPACES_VAR, func_name);
+    CleanNameSpace(NAMESPACES_VAR);
+    AddToNameSpace(func_name, NAMESPACES_FUNC);
+    NEXT_T;
+
+    CHECK_TOKEN(lang_op_brkt1, "Expected \"", "\" for function vars but not found");
+    NEXT_T;
+
+    node_t *left = NULL;
+    if(TOKEN != NULL && TOKEN_TYPE == lang_op && LANG_VAL == lang_op_init)
+    {
+        left = GetInit(context);
+        while(TOKEN != NULL && TOKEN_TYPE == lang_op && LANG_VAL == lang_op_init)
+        {
+            node_t *right = GetInit(context);
+            left = MakeLangOp(lang_op_var_connect, left, right);
+        }
+    }   
+
+    CHECK_TOKEN(lang_op_brkt2, "Expected \"", "\" for end function vars but not found");
+    NEXT_T;
+
+    CHECK_TOKEN(lang_op_brkt1, "Expected \"", "\" for function body but not found");
+    NEXT_T;
+
+    node_t *right = Get_commands(context);
+
+    CHECK_TOKEN(lang_op_brkt2, "Expected \"", "\" for end function body but not found");
+    NEXT_T;
+
+    node_t *func = MakeLangOp(lang_op_func_connect, left, right);
+    node_t *inner = MakeLangOp(lang_op_define, name, func);
+    return inner;
 }
 
 node_t *Get_commands(semantic_context *context) //TODO где const назуй!!!!!
@@ -73,9 +145,7 @@ node_t *Get_commands(semantic_context *context) //TODO где const назуй!!
 node_t *Get_command(semantic_context *context)
 {
     yaissert(context);
-
-    // $(TOKEN->node_p->val.type);
-    // $(GetLangOpName(TOKEN->node_p->val.val.lang_op));
+    yaissert(TOKEN);
     switch(TOKEN_TYPE)
     {
         case lang_op: //TODO свюитч
@@ -97,8 +167,13 @@ node_t *Get_command(semantic_context *context)
 
                 case lang_op_init:
                     {
-                    NEXT_T;
                     node_t *node_p = GetInit(context);
+                    return node_p;
+                    }
+
+                case lang_op_call:
+                    {
+                    node_t *node_p = GetCall(context);
                     return node_p;
                     }
 
@@ -108,7 +183,7 @@ node_t *Get_command(semantic_context *context)
 
         case var:
         {
-            if(TOKEN->next->node_p->val.type == lang_op && TOKEN->next->node_p->val.val.lang_op == lang_op_assign)
+            if(TOKEN_NEXT_TYPE == lang_op && NEXT_LANG_VAL == lang_op_assign)
                 return Get_assign(context);
             return Get_add_sub(context);
         }
@@ -121,16 +196,91 @@ node_t *Get_command(semantic_context *context)
     }
 }
 
+node_t *GetCall(semantic_context *context)
+{
+    yaissert(context);
+
+    CHECK_TOKEN(lang_op_call, "Expected \"", "\" for call function but not found");
+    NEXT_T;
+
+    if(!(TOKEN != NULL && TOKEN_TYPE == var && TOKEN_NEXT_TYPE == lang_op && NEXT_LANG_VAL == lang_op_brkt1))
+    {
+        SyntaxError("Expected func name");
+        return NULL;
+    }
+
+    if(!CheckIfInNamespace(TOKEN->node_p->val.val.var, NAMESPACES_FUNC))
+    {
+        SyntaxError("Function with this name not define");
+        return NULL;
+    }
+    node_t *func = TOKEN->node_p;
+    NEXT_T;
+    
+    node_t *vars = GetVars(context);
+    node_t *call = MakeLangOp(lang_op_call, func, vars);
+    return call;
+}
+
+node_t *GetVars(semantic_context *context)
+{
+    yaissert(context);
+
+    CHECK_TOKEN(lang_op_brkt1, "Expected \"", "\" for call func vars but not found");
+    NEXT_T;
+
+    node_t *left = NULL;
+    int index_var = -1;
+    if(TOKEN != NULL && TOKEN_TYPE == var)
+    {
+        if(!(CheckIfInNamespace(TOKEN->node_p->val.val.var, NAMESPACES_VAR, &index_var)))
+        {
+            SyntaxError("This var doesn't initialize", TOKEN);
+            return NULL;
+        }
+        left = TOKEN->node_p;
+        left->val.val.var_number = index_var;
+        left->val.type = var_n;
+        NEXT_T;
+    }
+    while(TOKEN != NULL && TOKEN_TYPE == var)
+    {
+        if(!(CheckIfInNamespace(TOKEN->node_p->val.val.var, NAMESPACES_VAR, &index_var)))
+        {
+            SyntaxError("This var doesn't initialize", TOKEN);
+            return NULL;
+        }
+        node_t *right = TOKEN->node_p;
+        right->val.val.var_number = index_var;
+        right->val.type = var_n;
+        NEXT_T;
+        left = MakeLangOp(lang_op_var_connect, left, right);
+    }
+
+    CHECK_TOKEN(lang_op_brkt2, "Expected \"", "\" for end call func vars but not found");
+    NEXT_T;
+
+    return left;
+}
+
 node_t *Get_assign(semantic_context *context)
 {
     yaissert(context);
 
     if(!(TOKEN != NULL && TOKEN_TYPE == var))
     {
-        SyntaxError("Expected varname for assignment", TOKEN);
+        SyntaxError("Expected var name for assignment", TOKEN);
+        return NULL;
+    }
+    int index_var = -1;
+    if(!(CheckIfInNamespace(TOKEN->node_p->val.val.var, NAMESPACES_VAR, &index_var)))
+    {
+        SyntaxError("This var didn't initialize", TOKEN);
         return NULL;
     }
     node_t *left = TOKEN->node_p;
+    left->val.val.var_number = index_var;
+    left->val.type = var_n;
     NEXT_T;
 
     CHECK_TOKEN(lang_op_assign, "Expected \"", "\" but not found");
@@ -188,14 +338,17 @@ node_t *GetInit(semantic_context *context)
 {
     yaissert(context);
 
+    CHECK_TOKEN(lang_op_init, "Expected \"", "\" for init var");
+    NEXT_T;
+
     if(!(TOKEN != NULL && TOKEN_TYPE == var))
     {
         SyntaxError("Expected var name but not found", TOKEN);
         return NULL;
     }
 
-    const char *var_name = TOKEN->node_p->val.val.var;
-    if(CheckIfInNamespace(var_name, NAMESPACES))
+    char *var_name = TOKEN->node_p->val.val.var;
+    if(CheckIfInNamespace(var_name, NAMESPACES_VAR))
     {
         SyntaxError("Var with this name already exist", TOKEN);
         return NULL;
@@ -203,15 +356,20 @@ node_t *GetInit(semantic_context *context)
     node_t *left = TOKEN->node_p;
     NEXT_T;
 
-    CHECK_TOKEN(lang_op_assign, "Expected \"", "\" for assignment var but not found");
-    NEXT_T;
-    node_t *right = Get_add_sub(context);
+    node_t *right = NULL;
+    if(TOKEN != NULL && TOKEN_TYPE == lang_op && LANG_VAL == lang_op_assign)
+    {
+        NEXT_T;
+
+        if(TOKEN != NULL && TOKEN_TYPE == lang_op && LANG_VAL == lang_op_call)
+            right = GetCall(context);
+        else
+            right = Get_add_sub(context);
+    }
+    int index_var = AddToNameSpace(var_name, NAMESPACES_VAR);
+    left->val.val.var_number = index_var;
+    left->val.type = var_n;
     node_t *node_p = MakeLangOp(lang_op_init, left, right);
-
-    $(var_name);
-    PrintNamespaces(NAMESPACES);
-
-    AddToNameSpace(var_name, &NAMESPACES);
     return node_p;
 }
 
@@ -328,6 +486,14 @@ node_t *Get_var(semantic_context *context)
         SyntaxError("Expected variable", TOKEN);
         return NULL;
     }
+    int index_var = -1;
+    if(!(CheckIfInNamespace(TOKEN->node_p->val.val.var, NAMESPACES_VAR, &index_var)))
+    {
+        SyntaxError("This var didn't initialize", TOKEN);
+        return NULL;
+    }
+    TOKEN->node_p->val.val.var_number = index_var;
+    TOKEN->node_p->val.type = var_n;
 
     node_t *node_p = TOKEN->node_p;
     NEXT_T;
@@ -375,60 +541,55 @@ void Mk_dump_lang_error(lang_operations op, token_t * const token, const char *t
     free(error_text);
 }
 
-bool CheckIfInNamespace(const char *var_name, namespace_t **namespaces)
+bool CheckIfInNamespace(const char *var_name, char **namespaces, int *index_in_namespace)
 {
-    yaissert(namespaces);
-    
+    yaissert(var_name);
     if(namespaces == NULL)
         return false;
-    namespace_t *temp = (*namespaces);
-    while(true)
+
+    char **s = namespaces;
+    for(int i = 0; i < MAX_VAR_IN_NAMESPACE; i++)
     {
-        if(temp == NULL || temp->name == NULL)
+        if(s[i] == NULL)
             return false;
-        if(strcmp(temp->name, var_name) == 0)
-            return true;
-        temp = temp->next;
-    }
-}
-
-void AddToNameSpace(const char *var_name, namespace_t ***namespaces)
-{
-    if(namespaces == NULL)
-        return;
-
-    if(*namespaces == NULL)
-    {
-        *namespaces = (namespace_t **)safe_calloc(1, sizeof(namespace_t *));
-        if(!*namespaces)
+        if(strcmp(s[i], var_name) == 0)
         {
-            printf(_RED "Can't allocate memory for new var\n" _RESET);
-            return;
+            if(index_in_namespace != NULL)
+                *index_in_namespace = i;
+            return true;
         }
-        **namespaces = NULL;
     }
-
-    namespace_t *temp = **namespaces;
-    while(temp != NULL && temp->next != NULL)
-        temp = temp->next;
-
-    namespace_t *new_var = (namespace_t *)safe_calloc(1, sizeof(namespace_t));
-    if(!new_var)
-    {
-        printf(_RED "Can't allocate memory for new var\n" _RESET);
-        return;
-    }
-
-    new_var->name = var_name;
-    new_var->next = NULL;
-
-    if(temp != NULL)
-        temp->next = new_var;
-    else
-        **namespaces = new_var;
+    return false;
 }
 
-void PrintNamespaces(namespace_t **namespaces)
+void CleanNameSpace(char **namespaces)
+{
+    yaissert(namespaces);
+    char **s = namespaces;
+
+    for(int i = 0; i < MAX_VAR_IN_NAMESPACE; i++)
+    {
+        free(s[i]);
+        s[i] = NULL;
+    }
+}
+
+int AddToNameSpace(char *var_name, char **namespaces)
+{
+    yaissert(var_name);
+    if(namespaces == NULL)
+        return -1;
+
+    char **s = namespaces;
+    int i = 0;
+    while(s[i] != NULL)
+        i++;
+
+    s[i] = strdup(var_name);
+    return i;
+}
+
+void PrintNamespaces(char **namespaces)
 {
     printf(_YELLOW "----------NAMESPACE----------\n" _RESET);
     if(namespaces == NULL)
@@ -437,17 +598,77 @@ void PrintNamespaces(namespace_t **namespaces)
         return;
     }
 
-    namespace_t *temp = (*namespaces);
-    while(true)
+    char **s = namespaces;
+    for(int i = 0; i < MAX_VAR_IN_NAMESPACE; i++)
     {
-        if(temp == NULL || temp->name == NULL)
+        if(s[i] == NULL)
         {
             printf(_YELLOW "-----------------------------\n\n" _RESET);
             return;
         }
-        printf("|-name: %s\n", temp->name);
-        temp = temp->next;
+        printf("|-name: %s\n", s[i]);
     }
+}
+
+FILE *WriteNamespaceAST(char **namespaces, char *func_name)
+{
+    static FILE *file = NULL;
+    if(namespaces == NULL || func_name == NULL)
+        return file;
+
+    if(file == NULL)
+        file = safe_fopen(OUT_AST_FILENAME, "w");
+
+    fprintf(file, "%s\n", func_name);
+    for(int i = 0; i < MAX_VAR_IN_NAMESPACE; i++)
+    {
+        if(namespaces[i] == NULL)
+            break;
+        fprintf(file, "%s | %i\n", namespaces[i], i);
+    }
+    fprintf(file, "\n");
+    return file;
+}
+
+void WriteAST(node_t *tree, FILE *file)
+{
+    yaissert(file);
+    if(tree == NULL)
+        return;
+        
+    fprintf(file, "(");
+    switch(tree->val.type)
+    {
+        case lang_op:
+            {
+            lang_operations op = tree->val.val.lang_op;
+            fprintf(file, "%s", GetLangOpName(op));
+
+            WriteAST(tree->left, file);
+
+            if(op == lang_op_define || op == lang_op_call)
+                fprintf(file, "{");
+
+            WriteAST(tree->right, file);
+
+            if(op == lang_op_define || op == lang_op_call)
+                fprintf(file, "}");
+            }
+            break;
+        
+        case var:
+            fprintf(file, "%s", tree->val.val.var);
+            break;
+
+        case var_n:
+            fprintf(file, "[%i]", tree->val.val.var_number);
+            break;
+
+        case num:
+            fprintf(file, "%lg", tree->val.val.num);
+            break;
+    }
+    fprintf(file, ")");
 }
 
 

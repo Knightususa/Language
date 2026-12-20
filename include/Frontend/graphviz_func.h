@@ -2,7 +2,7 @@
 #define GRAPHVIZ_FUNC_H
 
 #include <math.h>
-#include "./types.h"
+#include "../Common/types.h"
 #include "./tokenizer.h"
 
 void MkDotFileMathTree(const char *file_name, const node_t *tree);

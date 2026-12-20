@@ -70,6 +70,12 @@ void WriteMathNodes(FILE *file, const node_t *tree)
             break;
         }
 
+        case var_n:
+        {
+            fprintf(file, "\t%lli [label = \"{<type> VAR | <value> \\%i}\", color = \"#ffffff\"]\n", (long long int)tree, tree->val.val.var_number);
+            break;
+        }
+
         case lang_op:
         {
             const char *op_name = GetLangOpName(tree->val.val.lang_op);

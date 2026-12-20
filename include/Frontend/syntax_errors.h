@@ -2,8 +2,8 @@
 #define SYNTAX_ERRORS_H
 
 #include <stdio.h>
-#include "colors.h"
-#include "./types.h"
+#include "../Common/colors.h"
+#include "../Common/types.h"
 
 #define LOG_FILE_NAME "./out_files/log.txt"
 
