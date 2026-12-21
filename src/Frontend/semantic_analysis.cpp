@@ -102,8 +102,6 @@ node_t *Get_func(semantic_context *context)
         SyntaxError("Function with this name already exist");
         return NULL;
     }
-    WriteNamespaceAST(NAMESPACES_VAR, func_name);
-    CleanNameSpace(NAMESPACES_VAR);
     AddToNameSpace(func_name, NAMESPACES_FUNC);
     NEXT_T;
 
@@ -117,7 +115,7 @@ node_t *Get_func(semantic_context *context)
         while(TOKEN != NULL && TOKEN_TYPE == lang_op && LANG_VAL == lang_op_init)
         {
             node_t *right = GetInit(context);
-            left = MakeLangOp(lang_op_var_connect, left, right);
+            left = MakeLangOp(lang_op_def_var_connect, left, right);
         }
     }   
 
@@ -134,6 +132,9 @@ node_t *Get_func(semantic_context *context)
     CHECK_TOKEN(lang_op_brkt2, "Expected \"", "\" for end function body but not found");
     NEXT_T;
     
+    WriteNamespaceAST(NAMESPACES_VAR, func_name);
+    CleanNameSpace(NAMESPACES_VAR);
+
     node_t *func = MakeLangOp(lang_op_func_connect, left, right);
     node_t *inner = MakeLangOp(lang_op_define, name, func);
     return inner;
@@ -223,21 +224,27 @@ node_t *GetRet(semantic_context *context)
     CHECK_TOKEN(lang_op_return, "Expected \"", "\" for return but not found");
     NEXT_T;
 
-    if(!(TOKEN != NULL && TOKEN_TYPE == var))
+    if(!(TOKEN != NULL && (TOKEN_TYPE == var || TOKEN_TYPE == num)))
     {
-        SyntaxError("Expected var name");
+        SyntaxError("Expected var name or num");
         return NULL;
     }
 
-    if(!CheckIfInNamespace(TOKEN->node_p->val.val.var, NAMESPACES_VAR))
+    int index_var = -1;
+    if(TOKEN_TYPE == var)
     {
-        SyntaxError("Var with this name not define");
-        return NULL;
+        if(!CheckIfInNamespace(TOKEN->node_p->val.val.var, NAMESPACES_VAR, &index_var))
+        {
+            SyntaxError("Var with this name not define");
+            return NULL;
+        }
+        TOKEN->node_p->val.type = var_n;
+        TOKEN->node_p->val.val.var_number = index_var;
     }
-    node_t *var = TOKEN->node_p;
+    node_t *val = TOKEN->node_p;
     NEXT_T;
     
-    node_t *ret = MakeLangOp(lang_op_return, NULL, var);
+    node_t *ret = MakeLangOp(lang_op_return, NULL, val);
     return ret;
 }
 
@@ -299,7 +306,7 @@ node_t *GetVars(semantic_context *context)
         right->val.val.var_number = index_var;
         right->val.type = var_n;
         NEXT_T;
-        left = MakeLangOp(lang_op_var_connect, left, right);
+        left = MakeLangOp(lang_op_call_var_connect, left, right);
     }
 
     CHECK_TOKEN(lang_op_brkt2, "Expected \"", "\" for end call func vars but not found");
@@ -331,7 +338,11 @@ node_t *Get_assign(semantic_context *context)
     CHECK_TOKEN(lang_op_assign, "Expected \"", "\" but not found");
     NEXT_T;
 
-    node_t *right = Get_add_sub(context);
+    node_t *right = NULL;
+    if(TOKEN != NULL && TOKEN_TYPE == lang_op && LANG_VAL == lang_op_call)
+        right = GetCall(context);
+    else
+        right = Get_add_sub(context);
     node_t *inner = MakeLangOp(lang_op_assign, left, right);
     return inner;
 }

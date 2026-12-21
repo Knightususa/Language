@@ -27,28 +27,29 @@ enum value_type
   //        name        program_form    is_essential
 
 #define LANG_OP_LIST(X_MACRO)\
-    X_MACRO(add,            +,              1)\
-    X_MACRO(sub,            -,              1)\
-    X_MACRO(mul,            *,              1)\
-    X_MACRO(div,            /,              1)\
-    X_MACRO(brkt1,          {,              1)\
-    X_MACRO(brkt2,          },              1)\
-    X_MACRO(equal,          ==,             1)\
-    X_MACRO(less_eq,        <=,             1)\
-    X_MACRO(more_eq,        >=,             1)\
-    X_MACRO(less,           <,              1)\
-    X_MACRO(more,           >,              1)\
-    X_MACRO(if,             if,             1)\
-    X_MACRO(else,           else,           1)\
-    X_MACRO(while,          while,          1)\
-    X_MACRO(assign,         =,              1)\
-    X_MACRO(init,           var,            1)\
-    X_MACRO(call,           call,           1)\
-    X_MACRO(return,         return,         1)\
-    X_MACRO(var_connect,    _VAR_CONNECT_,  0)\
-    X_MACRO(func_connect,   _FUNC_CONNECT_, 0)\
-    X_MACRO(connect,        _CONNECT_,      0)\
-    X_MACRO(define,         define,         1)
+    X_MACRO(add,                +,                  1)\
+    X_MACRO(sub,                -,                  1)\
+    X_MACRO(mul,                *,                  1)\
+    X_MACRO(div,                /,                  1)\
+    X_MACRO(brkt1,              {,                  1)\
+    X_MACRO(brkt2,              },                  1)\
+    X_MACRO(equal,              ==,                 1)\
+    X_MACRO(less_eq,            <=,                 1)\
+    X_MACRO(more_eq,            >=,                 1)\
+    X_MACRO(less,               <,                  1)\
+    X_MACRO(more,               >,                  1)\
+    X_MACRO(if,                 if,                 1)\
+    X_MACRO(else,               else,               1)\
+    X_MACRO(while,              while,              1)\
+    X_MACRO(assign,             =,                  1)\
+    X_MACRO(init,               var,                1)\
+    X_MACRO(call,               call,               1)\
+    X_MACRO(return,             return,             1)\
+    X_MACRO(call_var_connect,   _CALL_VAR_CONNECT_, 0)\
+    X_MACRO(def_var_connect,    _DEF_VAR_CONNECT_,  0)\
+    X_MACRO(func_connect,       _FUNC_CONNECT_,     0)\
+    X_MACRO(connect,            _CONNECT_,          0)\
+    X_MACRO(define,             define,             1)
 
 enum lang_operations
 {

@@ -1,11 +1,13 @@
-func_1
-func_2
-0 | a
-1 | b
-2 | c
-3 | e
-4 | d
-main
-0 | ab
+fibonachi
+0 | n
 1 | a
-(_CONNECT_(_CONNECT_(_CONNECT_(define({func_1})(_FUNC_CONNECT_(_VAR_CONNECT_(_VAR_CONNECT_(var([0])())(var([1])()))(var([2])()))(_CONNECT_(_CONNECT_(if(>([0])([1]))(var([3])(4)))(while(>([2])(0))(var([4])(2))))(return()({a})))))(define({func_2})(_FUNC_CONNECT_()(_CONNECT_(_CONNECT_(var([0])(2))(var([1])()))(return()({a}))))))(define({main})(_FUNC_CONNECT_()(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(var([0])())(var([1])()))(call({func_1})(_VAR_CONNECT_([0])([1]))))(var([2])(call({func_2})())))(return()({a}))))))(call({main})()))
+2 | b
+3 | r
+4 | n1
+5 | n2
+6 | r1
+7 | sum
+main
+0 | in
+1 | a
+(_CONNECT_(_CONNECT_(define({fibonachi})(_FUNC_CONNECT_(_DEF_VAR_CONNECT_(_DEF_VAR_CONNECT_(var([0])())(var([1])()))(var([2])()))(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(var([3])(1))(if(==([0])(0))(return()([3]))))(if(==([0])(1))(return()([3]))))(var([4])(-([0])(1))))(var([5])(-([0])(2))))(=([3])(call({fibonachi})(_CALL_VAR_CONNECT_(_CALL_VAR_CONNECT_([4])([4]))([4])))))(var([6])(call({fibonachi})(_CALL_VAR_CONNECT_(_CALL_VAR_CONNECT_([5])([3]))([5])))))(var([7])(+([3])([6]))))(return()([7])))))(define({main})(_FUNC_CONNECT_()(_CONNECT_(_CONNECT_(var([0])(10))(var([1])(call({fibonachi})(_CALL_VAR_CONNECT_(_CALL_VAR_CONNECT_([0])([0]))([0])))))(return()(0))))))(call({main})()))

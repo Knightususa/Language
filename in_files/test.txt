@@ -1,27 +1,25 @@
-define func_1 { var a var b var c }
+define fibonachi { var n var a var b }
 {
-    if{ a > b }
+    var r = 1
+    if { n == 0 }
     {
-        var e = 4
+        return r
     }
-    while { c > 0 }
+    if { n == 1 }
     {
-        var d = 2
+        return r
     }
-    return a
-}
-define func_2 {}
-{
-    var ab = 2
-    var a
-    return a
+    var n1 = n - 1
+    var n2 = n - 2
+    r = call fibonachi { n1 n1 n1 }
+    var r1 = call fibonachi { n2 r n2 }
+    var sum = r + r1
+    return sum
 }
 define main {}
 {
-    var a
-    var b
-    call func_1 { a b }
-    var aaa = call func_2 { }
-    return a
+    var in = 10
+    var a = call fibonachi { in in in }
+    return 0
 }
-call main { }
+call main {}
