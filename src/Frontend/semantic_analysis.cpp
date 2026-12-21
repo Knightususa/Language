@@ -61,12 +61,25 @@ node_t *Get_funcs(semantic_context *context)
     yaissert(context);
 
     node_t *left = Get_func(context);
-    while(TOKEN != NULL && TOKEN_TYPE == lang_op && LANG_VAL == lang_op_define)
+    while(TOKEN != NULL && TOKEN_TYPE == lang_op && (LANG_VAL == lang_op_define || LANG_VAL == lang_op_call))
     {
-        node_t *right = Get_func(context);
+        node_t *right = NULL;
+        if(LANG_VAL == lang_op_define)
+            right = Get_func(context);
+        else
+            right = GetCall(context);
         left = MakeLangOp(lang_op_connect, left, right);
     }
     return left;
+}
+
+bool CheckForRet(node_t *tree)
+{
+    if(tree == NULL)
+        return false;
+    if(tree->val.type == lang_op && tree->val.val.lang_op == lang_op_return)
+        return true;
+    return (CheckForRet(tree->left) || CheckForRet(tree->right));
 }
 
 node_t *Get_func(semantic_context *context)
@@ -116,9 +129,11 @@ node_t *Get_func(semantic_context *context)
 
     node_t *right = Get_commands(context);
 
+    if(!CheckForRet(right))
+        SyntaxError("Control reaches end of non-void function", TOKEN);
     CHECK_TOKEN(lang_op_brkt2, "Expected \"", "\" for end function body but not found");
     NEXT_T;
-
+    
     node_t *func = MakeLangOp(lang_op_func_connect, left, right);
     node_t *inner = MakeLangOp(lang_op_define, name, func);
     return inner;
@@ -177,6 +192,12 @@ node_t *Get_command(semantic_context *context)
                     return node_p;
                     }
 
+                case lang_op_return:
+                    {
+                    node_t *node_p = GetRet(context);
+                    return node_p;
+                    }
+
                 default:
                     return NULL;
             }
@@ -194,6 +215,30 @@ node_t *Get_command(semantic_context *context)
         default:
             return NULL;
     }
+}
+
+node_t *GetRet(semantic_context *context)
+{
+    yaissert(context);
+    CHECK_TOKEN(lang_op_return, "Expected \"", "\" for return but not found");
+    NEXT_T;
+
+    if(!(TOKEN != NULL && TOKEN_TYPE == var))
+    {
+        SyntaxError("Expected var name");
+        return NULL;
+    }
+
+    if(!CheckIfInNamespace(TOKEN->node_p->val.val.var, NAMESPACES_VAR))
+    {
+        SyntaxError("Var with this name not define");
+        return NULL;
+    }
+    node_t *var = TOKEN->node_p;
+    NEXT_T;
+    
+    node_t *ret = MakeLangOp(lang_op_return, NULL, var);
+    return ret;
 }
 
 node_t *GetCall(semantic_context *context)

@@ -65,22 +65,29 @@ void WriteMathNodes(FILE *file, const node_t *tree)
             break;
 
         case func:
+        {
+            fprintf(file, "\t%lli [label = \"{<type> FUNC | <value> %s}\", color = \"#ffffff\"]\n", (long long int)tree, tree->val.val.var);
+            break;
+        }
         case var:
         {
-            fprintf(file, "\t%lli [label = \"{<type> VAR | <value> \\%s}\", color = \"#ffffff\"]\n", (long long int)tree, tree->val.val.var);
+            fprintf(file, "\t%lli [label = \"{<type> VAR | <value> %s}\", color = \"#ffffff\"]\n", (long long int)tree, tree->val.val.var);
             break;
         }
 
         case var_n:
         {
-            fprintf(file, "\t%lli [label = \"{<type> VAR | <value> \\%i}\", color = \"#ffffff\"]\n", (long long int)tree, tree->val.val.var_number);
+            fprintf(file, "\t%lli [label = \"{<type> VAR_N | <value> %i}\", color = \"#ffffff\"]\n", (long long int)tree, tree->val.val.var_number);
             break;
         }
 
         case lang_op:
         {
             const char *op_name = GetLangOpName(tree->val.val.lang_op);
-            fprintf(file, "\t%lli [label = \"{<type> OP  | <value> \\%s}\", color = \"#18afeb\"]\n", (long long int)tree, op_name);
+            if(op_name[0] == '>' || op_name[0] == '<')
+                fprintf(file, "\t%lli [label = \"{<type> OP  | <value> \\%s}\", color = \"#18afeb\"]\n", (long long int)tree, op_name);
+            else
+                fprintf(file, "\t%lli [label = \"{<type> OP  | <value> %s}\", color = \"#18afeb\"]\n", (long long int)tree, op_name);
             break;
         }
 

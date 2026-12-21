@@ -16,7 +16,9 @@ node_t *MakeLangOp(lang_operations op, node_t *left, node_t *right);
 
 node_t *GetG(token_t * const token);
 node_t *Get_funcs(semantic_context *context);
+bool CheckForRet(node_t *tree);
 node_t *Get_func(semantic_context *context);
+node_t *GetRet(semantic_context *context);
 node_t *GetCall(semantic_context *context);
 node_t *GetVars(semantic_context *context);
 node_t *Get_commands(semantic_context *context);

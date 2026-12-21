@@ -8,11 +8,13 @@ define func_1 { var a var b var c }
     {
         var d = 2
     }
+    return a
 }
 define func_2 {}
 {
     var ab = 2
     var a
+    return a
 }
 define main {}
 {
@@ -20,4 +22,6 @@ define main {}
     var b
     call func_1 { a b }
     var aaa = call func_2 { }
+    return a
 }
+call main { }

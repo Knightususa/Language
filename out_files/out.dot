@@ -6,116 +6,140 @@ splines = line
 
 
 	node [fillcolor = "#78a5728b"]
-	1815832460448 [label = "{<type> OP  | <value> \_CONNECT_}", color = "#18afeb"]
-	1815832461312 [label = "{<type> OP  | <value> \_CONNECT_}", color = "#18afeb"]
-	1815832460352 [label = "{<type> OP  | <value> \define}", color = "#18afeb"]
-	1815832437712 [label = "{<type> VAR | <value> func_1}", color = "#ffffff"]
-	1815832461360 [label = "{<type> OP  | <value> \_FUNC_CONNECT_}", color = "#18afeb"]
-	1815832452832 [label = "{<type> OP  | <value> \_VAR_CONNECT_}", color = "#18afeb"]
-	1815832452640 [label = "{<type> OP  | <value> \_VAR_CONNECT_}", color = "#18afeb"]
-	1815832452592 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
-	1815832437328 [label = "{<type> VAR | <value> \0}", color = "#ffffff"]
-	1815832452928 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
-	1815832437184 [label = "{<type> VAR | <value> \1}", color = "#ffffff"]
-	1815832452688 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
-	1815832438048 [label = "{<type> VAR | <value> \2}", color = "#ffffff"]
-	1815832461024 [label = "{<type> OP  | <value> \_CONNECT_}", color = "#18afeb"]
-	1815832460640 [label = "{<type> OP  | <value> \if}", color = "#18afeb"]
-	1815832460112 [label = "{<type> OP  | <value> \>}", color = "#18afeb"]
-	1815832437520 [label = "{<type> VAR | <value> \0}", color = "#ffffff"]
-	1815832437280 [label = "{<type> VAR | <value> \1}", color = "#ffffff"]
-	1815832460304 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
-	1815832437424 [label = "{<type> VAR | <value> \3}", color = "#ffffff"]
-	1815832436656 [label = "{<type> NUM | <value> 4}", color = "#a33030"]
-	1815832461072 [label = "{<type> OP  | <value> \while}", color = "#18afeb"]
-	1815832461456 [label = "{<type> OP  | <value> \>}", color = "#18afeb"]
-	1815832437904 [label = "{<type> VAR | <value> \2}", color = "#ffffff"]
-	1815832436704 [label = "{<type> NUM | <value> 0}", color = "#a33030"]
-	1815832460016 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
-	1815832436848 [label = "{<type> VAR | <value> \4}", color = "#ffffff"]
-	1815832437040 [label = "{<type> NUM | <value> 2}", color = "#a33030"]
-	1815832460976 [label = "{<type> OP  | <value> \define}", color = "#18afeb"]
-	1815832453072 [label = "{<type> VAR | <value> func_2}", color = "#ffffff"]
-	1815832460064 [label = "{<type> OP  | <value> \_FUNC_CONNECT_}", color = "#18afeb"]
-	1815832461408 [label = "{<type> OP  | <value> \_CONNECT_}", color = "#18afeb"]
-	1815832460928 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
-	1815832452400 [label = "{<type> VAR | <value> \0}", color = "#ffffff"]
-	1815832454080 [label = "{<type> NUM | <value> 2}", color = "#a33030"]
-	1815832460256 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
-	1815832453648 [label = "{<type> VAR | <value> \1}", color = "#ffffff"]
-	1815832460208 [label = "{<type> OP  | <value> \define}", color = "#18afeb"]
-	1815832453600 [label = "{<type> VAR | <value> main}", color = "#ffffff"]
-	1815832460880 [label = "{<type> OP  | <value> \_FUNC_CONNECT_}", color = "#18afeb"]
-	1815832460400 [label = "{<type> OP  | <value> \_CONNECT_}", color = "#18afeb"]
-	1815832461216 [label = "{<type> OP  | <value> \_CONNECT_}", color = "#18afeb"]
-	1815832460160 [label = "{<type> OP  | <value> \_CONNECT_}", color = "#18afeb"]
-	1815832460592 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
-	1815832453120 [label = "{<type> VAR | <value> \0}", color = "#ffffff"]
-	1815832461648 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
-	1815832453984 [label = "{<type> VAR | <value> \1}", color = "#ffffff"]
-	1815832461168 [label = "{<type> OP  | <value> \call}", color = "#18afeb"]
-	1815832454032 [label = "{<type> VAR | <value> func_1}", color = "#ffffff"]
-	1815832461120 [label = "{<type> OP  | <value> \_VAR_CONNECT_}", color = "#18afeb"]
-	1815832453936 [label = "{<type> VAR | <value> \0}", color = "#ffffff"]
-	1815832454128 [label = "{<type> VAR | <value> \1}", color = "#ffffff"]
-	1815832461552 [label = "{<type> OP  | <value> \var}", color = "#18afeb"]
-	1815832453168 [label = "{<type> VAR | <value> \2}", color = "#ffffff"]
-	1815832460688 [label = "{<type> OP  | <value> \call}", color = "#18afeb"]
-	1815832453264 [label = "{<type> VAR | <value> func_2}", color = "#ffffff"]
+	1643503318656 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	1643503318704 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	1643503310416 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	1643503309936 [label = "{<type> OP  | <value> define}", color = "#18afeb"]
+	1643503175888 [label = "{<type> VAR | <value> func_1}", color = "#ffffff"]
+	1643503309072 [label = "{<type> OP  | <value> _FUNC_CONNECT_}", color = "#18afeb"]
+	1643503309024 [label = "{<type> OP  | <value> _VAR_CONNECT_}", color = "#18afeb"]
+	1643503309504 [label = "{<type> OP  | <value> _VAR_CONNECT_}", color = "#18afeb"]
+	1643503309696 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	1643503176224 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
+	1643503308736 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	1643503175936 [label = "{<type> VAR_N | <value> 1}", color = "#ffffff"]
+	1643503308496 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	1643503174976 [label = "{<type> VAR_N | <value> 2}", color = "#ffffff"]
+	1643503309840 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	1643503309600 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	1643503310272 [label = "{<type> OP  | <value> if}", color = "#18afeb"]
+	1643503309744 [label = "{<type> OP  | <value> \>}", color = "#18afeb"]
+	1643503175984 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
+	1643503175024 [label = "{<type> VAR_N | <value> 1}", color = "#ffffff"]
+	1643503309120 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	1643503176320 [label = "{<type> VAR_N | <value> 3}", color = "#ffffff"]
+	1643503176416 [label = "{<type> NUM | <value> 4}", color = "#a33030"]
+	1643503308784 [label = "{<type> OP  | <value> while}", color = "#18afeb"]
+	1643503309552 [label = "{<type> OP  | <value> \>}", color = "#18afeb"]
+	1643503298192 [label = "{<type> VAR_N | <value> 2}", color = "#ffffff"]
+	1643503297856 [label = "{<type> NUM | <value> 0}", color = "#a33030"]
+	1643503309792 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	1643503297280 [label = "{<type> VAR_N | <value> 4}", color = "#ffffff"]
+	1643503298960 [label = "{<type> NUM | <value> 2}", color = "#a33030"]
+	1643503308640 [label = "{<type> OP  | <value> return}", color = "#18afeb"]
+	1643503298912 [label = "{<type> VAR | <value> a}", color = "#ffffff"]
+	1643503310320 [label = "{<type> OP  | <value> define}", color = "#18afeb"]
+	1643503297568 [label = "{<type> VAR | <value> func_2}", color = "#ffffff"]
+	1643503308688 [label = "{<type> OP  | <value> _FUNC_CONNECT_}", color = "#18afeb"]
+	1643503310224 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	1643503308976 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	1643503309168 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	1643503298000 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
+	1643503298480 [label = "{<type> NUM | <value> 2}", color = "#a33030"]
+	1643503309984 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	1643503298048 [label = "{<type> VAR_N | <value> 1}", color = "#ffffff"]
+	1643503310080 [label = "{<type> OP  | <value> return}", color = "#18afeb"]
+	1643503297760 [label = "{<type> VAR | <value> a}", color = "#ffffff"]
+	1643503318560 [label = "{<type> OP  | <value> define}", color = "#18afeb"]
+	1643503297808 [label = "{<type> VAR | <value> main}", color = "#ffffff"]
+	1643503319136 [label = "{<type> OP  | <value> _FUNC_CONNECT_}", color = "#18afeb"]
+	1643503319376 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	1643503318608 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	1643503318080 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	1643503318032 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	1643503308832 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	1643503297328 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
+	1643503308880 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	1643503298096 [label = "{<type> VAR_N | <value> 1}", color = "#ffffff"]
+	1643503317840 [label = "{<type> OP  | <value> call}", color = "#18afeb"]
+	1643503299008 [label = "{<type> VAR | <value> func_1}", color = "#ffffff"]
+	1643503318320 [label = "{<type> OP  | <value> _VAR_CONNECT_}", color = "#18afeb"]
+	1643503297376 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
+	1643503298768 [label = "{<type> VAR_N | <value> 1}", color = "#ffffff"]
+	1643503318368 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	1643503309312 [label = "{<type> VAR_N | <value> 2}", color = "#ffffff"]
+	1643503318128 [label = "{<type> OP  | <value> call}", color = "#18afeb"]
+	1643503309216 [label = "{<type> VAR | <value> func_2}", color = "#ffffff"]
+	1643503318176 [label = "{<type> OP  | <value> return}", color = "#18afeb"]
+	1643503309408 [label = "{<type> VAR | <value> a}", color = "#ffffff"]
+	1643503318272 [label = "{<type> OP  | <value> call}", color = "#18afeb"]
+	1643503310368 [label = "{<type> VAR | <value> main}", color = "#ffffff"]
 
-	1815832460448 -> 1815832461312
-	1815832460448 -> 1815832460208
-	1815832461312 -> 1815832460352
-	1815832461312 -> 1815832460976
-	1815832460352 -> 1815832437712
-	1815832460352 -> 1815832461360
-	1815832461360 -> 1815832452832
-	1815832461360 -> 1815832461024
-	1815832452832 -> 1815832452640
-	1815832452832 -> 1815832452688
-	1815832452640 -> 1815832452592
-	1815832452640 -> 1815832452928
-	1815832452592 -> 1815832437328
-	1815832452928 -> 1815832437184
-	1815832452688 -> 1815832438048
-	1815832461024 -> 1815832460640
-	1815832461024 -> 1815832461072
-	1815832460640 -> 1815832460112
-	1815832460640 -> 1815832460304
-	1815832460112 -> 1815832437520
-	1815832460112 -> 1815832437280
-	1815832460304 -> 1815832437424
-	1815832460304 -> 1815832436656
-	1815832461072 -> 1815832461456
-	1815832461072 -> 1815832460016
-	1815832461456 -> 1815832437904
-	1815832461456 -> 1815832436704
-	1815832460016 -> 1815832436848
-	1815832460016 -> 1815832437040
-	1815832460976 -> 1815832453072
-	1815832460976 -> 1815832460064
-	1815832460064 -> 1815832461408
-	1815832461408 -> 1815832460928
-	1815832461408 -> 1815832460256
-	1815832460928 -> 1815832452400
-	1815832460928 -> 1815832454080
-	1815832460256 -> 1815832453648
-	1815832460208 -> 1815832453600
-	1815832460208 -> 1815832460880
-	1815832460880 -> 1815832460400
-	1815832460400 -> 1815832461216
-	1815832460400 -> 1815832461552
-	1815832461216 -> 1815832460160
-	1815832461216 -> 1815832461168
-	1815832460160 -> 1815832460592
-	1815832460160 -> 1815832461648
-	1815832460592 -> 1815832453120
-	1815832461648 -> 1815832453984
-	1815832461168 -> 1815832454032
-	1815832461168 -> 1815832461120
-	1815832461120 -> 1815832453936
-	1815832461120 -> 1815832454128
-	1815832461552 -> 1815832453168
-	1815832461552 -> 1815832460688
-	1815832460688 -> 1815832453264
+	1643503318656 -> 1643503318704
+	1643503318656 -> 1643503318272
+	1643503318704 -> 1643503310416
+	1643503318704 -> 1643503318560
+	1643503310416 -> 1643503309936
+	1643503310416 -> 1643503310320
+	1643503309936 -> 1643503175888
+	1643503309936 -> 1643503309072
+	1643503309072 -> 1643503309024
+	1643503309072 -> 1643503309840
+	1643503309024 -> 1643503309504
+	1643503309024 -> 1643503308496
+	1643503309504 -> 1643503309696
+	1643503309504 -> 1643503308736
+	1643503309696 -> 1643503176224
+	1643503308736 -> 1643503175936
+	1643503308496 -> 1643503174976
+	1643503309840 -> 1643503309600
+	1643503309840 -> 1643503308640
+	1643503309600 -> 1643503310272
+	1643503309600 -> 1643503308784
+	1643503310272 -> 1643503309744
+	1643503310272 -> 1643503309120
+	1643503309744 -> 1643503175984
+	1643503309744 -> 1643503175024
+	1643503309120 -> 1643503176320
+	1643503309120 -> 1643503176416
+	1643503308784 -> 1643503309552
+	1643503308784 -> 1643503309792
+	1643503309552 -> 1643503298192
+	1643503309552 -> 1643503297856
+	1643503309792 -> 1643503297280
+	1643503309792 -> 1643503298960
+	1643503308640 -> 1643503298912
+	1643503310320 -> 1643503297568
+	1643503310320 -> 1643503308688
+	1643503308688 -> 1643503310224
+	1643503310224 -> 1643503308976
+	1643503310224 -> 1643503310080
+	1643503308976 -> 1643503309168
+	1643503308976 -> 1643503309984
+	1643503309168 -> 1643503298000
+	1643503309168 -> 1643503298480
+	1643503309984 -> 1643503298048
+	1643503310080 -> 1643503297760
+	1643503318560 -> 1643503297808
+	1643503318560 -> 1643503319136
+	1643503319136 -> 1643503319376
+	1643503319376 -> 1643503318608
+	1643503319376 -> 1643503318176
+	1643503318608 -> 1643503318080
+	1643503318608 -> 1643503318368
+	1643503318080 -> 1643503318032
+	1643503318080 -> 1643503317840
+	1643503318032 -> 1643503308832
+	1643503318032 -> 1643503308880
+	1643503308832 -> 1643503297328
+	1643503308880 -> 1643503298096
+	1643503317840 -> 1643503299008
+	1643503317840 -> 1643503318320
+	1643503318320 -> 1643503297376
+	1643503318320 -> 1643503298768
+	1643503318368 -> 1643503309312
+	1643503318368 -> 1643503318128
+	1643503318128 -> 1643503309216
+	1643503318176 -> 1643503309408
+	1643503318272 -> 1643503310368
 }

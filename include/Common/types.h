@@ -44,6 +44,7 @@ enum value_type
     X_MACRO(assign,         =,              1)\
     X_MACRO(init,           var,            1)\
     X_MACRO(call,           call,           1)\
+    X_MACRO(return,         return,         1)\
     X_MACRO(var_connect,    _VAR_CONNECT_,  0)\
     X_MACRO(func_connect,   _FUNC_CONNECT_, 0)\
     X_MACRO(connect,        _CONNECT_,      0)\
