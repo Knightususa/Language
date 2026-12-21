@@ -1,25 +1,24 @@
-define fibonachi { var n var a var b }
+define fibonachi { var n }
 {
-    var r = 1
-    if { n == 0 }
+    if { n - 1 <= 1 + 2 }
     {
-        return r
+        return 1
     }
     if { n == 1 }
     {
-        return r
+        return 1
     }
     var n1 = n - 1
     var n2 = n - 2
-    r = call fibonachi { n1 n1 n1 }
-    var r1 = call fibonachi { n2 r n2 }
+    var r  = call fibonachi { n1 }
+    var r1 = call fibonachi { n2 }
     var sum = r + r1
-    return sum
+    return r + r1
 }
 define main {}
 {
     var in = 10
-    var a = call fibonachi { in in in }
+    var s = call fibonachi { in }
     return 0
 }
 call main {}

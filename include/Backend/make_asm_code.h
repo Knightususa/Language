@@ -9,6 +9,7 @@ struct asm_context
     node_t *tree;
     //TODO const
     func_t *funcs;
+    char *cur_func;
     int px;
     int if_count;
     int tabs_n;
@@ -22,15 +23,18 @@ enum px_action
 
 void MakeAsmCode(const char *file_name, node_t *tree, func_t *funcs);
 void MakeAsmCode_internal(asm_context *context);
+void PrintVal(asm_context *context);
 
 void WriteFuncConnect(asm_context *context);
 void WriteDefConnect(asm_context *context);
 void WriteCallConnect(asm_context *context);
 void WriteConnect(asm_context *context);
 void WriteCall(asm_context *context);
+void WriteReturn(asm_context *context);
 void WriteDefine(asm_context *context);
 void WriteAssign(asm_context *context);
 void WriteMathOp(asm_context *context);
+void WriteMathOp_internal(asm_context *context);
 void WriteIf(asm_context *context);
 
 int GetFuncSize(char *func_name, func_t *funcs);

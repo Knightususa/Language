@@ -230,19 +230,20 @@ node_t *GetRet(semantic_context *context)
         return NULL;
     }
 
-    int index_var = -1;
-    if(TOKEN_TYPE == var)
-    {
-        if(!CheckIfInNamespace(TOKEN->node_p->val.val.var, NAMESPACES_VAR, &index_var))
-        {
-            SyntaxError("Var with this name not define");
-            return NULL;
-        }
-        TOKEN->node_p->val.type = var_n;
-        TOKEN->node_p->val.val.var_number = index_var;
-    }
-    node_t *val = TOKEN->node_p;
-    NEXT_T;
+    // int index_var = -1;
+    // if(TOKEN_TYPE == var)
+    // {
+    //     if(!CheckIfInNamespace(TOKEN->node_p->val.val.var, NAMESPACES_VAR, &index_var))
+    //     {
+    //         SyntaxError("Var with this name not define");
+    //         return NULL;
+    //     }
+    //     TOKEN->node_p->val.type = var_n;
+    //     TOKEN->node_p->val.val.var_number = index_var;
+    // }
+    // node_t *val = TOKEN->node_p;
+    node_t *val = Get_add_sub(context);
+    // NEXT_T;
     
     node_t *ret = MakeLangOp(lang_op_return, NULL, val);
     return ret;

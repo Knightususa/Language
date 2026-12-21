@@ -1,16 +1,17 @@
 #include "../../include/Backend/make_asm_code.h"
 
-#define TYPE_N    val.type
-#define LANG_VAL  val.val.lang_op
-#define NUM_VAL   val.val.num
-#define VAR_VAL   val.val.var
-#define VAR_N_VAL val.val.var_number
+#define TYPE_N      val.type
+#define LANG_VAL    val.val.lang_op
+#define NUM_VAL     val.val.num
+#define VAR_VAL     val.val.var
+#define VAR_N_VAL   val.val.var_number
 
-#define FILE_N  context->file
-#define TREE_N  context->tree
-#define FUNCS_N context->funcs
-#define IF_N    context->if_count
-#define TABS_N  context->tabs_n
+#define FILE_N      context->file
+#define TREE_N      context->tree
+#define FUNCS_N     context->funcs
+#define CUR_FUNC    context->cur_func
+#define IF_N        context->if_count
+#define TABS_N      context->tabs_n
 
 #define W_SPACE WriteTabs(FILE_N, TABS_N)
 
@@ -22,7 +23,7 @@ void MakeAsmCode(const char *file_name, node_t *tree, func_t *funcs)
     if(tree == NULL)
         return;
     FILE *file = safe_fopen(file_name, "w");
-    asm_context context = {.file = file, .tree = tree, .funcs = funcs, .if_count = 0, .tabs_n = 0};
+    asm_context context = {.file = file, .tree = tree, .funcs = funcs, .cur_func = funcs[0].name, .if_count = 0, .tabs_n = 0};
     
     MakeAsmCode_internal(&context);
     fprintf(file, "hlt\n");
@@ -34,108 +35,43 @@ void MakeAsmCode_internal(asm_context *context)
     CheckContext(context);
     if(TREE_N == NULL)
         return;
+    PrintVal(context);
 
-    
-
-
-    switch(TREE_N->TYPE_N)
+    if(TREE_N->TYPE_N == lang_op)
     {
-        case num:
-            printf("%lg\n", TREE_N->NUM_VAL);
-            break;
+        switch(TREE_N->LANG_VAL)
+        {   
+            case lang_op_func_connect:      WriteFuncConnect(context);  break;
+            case lang_op_def_var_connect:   WriteDefConnect(context);   break;
+            case lang_op_call_var_connect:  WriteCallConnect(context);  break;
+            case lang_op_connect:           WriteConnect(context);      break;
+            
+            case lang_op_add:
+            case lang_op_sub:
+            case lang_op_mul:
+            case lang_op_div:               WriteMathOp(context);       break;
 
-        case func:
-        {
-            printf("%s\n", TREE_N->VAR_VAL);
-            break;
+            case lang_op_assign:
+            case lang_op_init:              WriteAssign(context);       break;
+            
+            case lang_op_if:                WriteIf(context);           break;
+            case lang_op_call:              WriteCall(context);         break;
+            case lang_op_return:            WriteReturn(context);       break;
+            case lang_op_define:            WriteDefine(context);       break;
         }
-        case var:
-        {
-            printf("%s\n", TREE_N->VAR_VAL);
-            break;
-        }
-
-        case var_n:
-        {
-            printf("%i\n", TREE_N->VAR_N_VAL);
-            break;
-        }
-
-        case lang_op:
-        {
-            const char *op_name = GetLangOpName(TREE_N->LANG_VAL);
-            if(op_name[0] == '>' || op_name[0] == '<')
-                printf("%s\n", op_name);
-            else
-                printf("%s\n", op_name);
-            break;
-        }
-
-        default:
-            break;
     }
+}
 
-
-
-
-
-
+void PrintVal(asm_context *context)
+{
     switch(TREE_N->TYPE_N)
     {
-        case lang_op:
-            switch(TREE_N->LANG_VAL)
-            {   
-                case lang_op_func_connect:
-                    WriteFuncConnect(context);
-                    break;
-
-                case lang_op_def_var_connect:
-                    WriteDefConnect(context);
-                    break;
-
-                case lang_op_call_var_connect:
-                    WriteCallConnect(context);
-                    break;
-                    
-                case lang_op_connect:
-                    WriteConnect(context);
-                    break;
-
-                case lang_op_add:
-                case lang_op_sub:
-                case lang_op_mul:
-                case lang_op_div:
-                    WriteMathOp(context);
-                    break;
-
-                case lang_op_assign:
-                case lang_op_init:
-                    if(TREE_N->right == NULL)
-                        break;
-                    else
-                        WriteAssign(context);
-                    break;
-
-                case lang_op_if:
-                    WriteIf(context);
-                    break;
-
-                case lang_op_call:
-                    WriteCall(context);
-                    break;
-
-                case lang_op_return:
-                    W_SPACE;
-                    fprintf(FILE_N, "push [bx + %i]\n", TREE_N->right->VAR_N_VAL);
-                    W_SPACE;
-                    fprintf(FILE_N, "ret\n");
-                    break;
-
-
-                case lang_op_define:
-                    WriteDefine(context);
-                    break;
-            }
+        case num:       printf("%lg\n", TREE_N->NUM_VAL);                   break;
+        case func:      printf("%s\n", TREE_N->VAR_VAL);                    break;
+        case var:       printf("%s\n", TREE_N->VAR_VAL);                    break;
+        case var_n:     printf("%i\n", TREE_N->VAR_N_VAL);                  break;
+        case lang_op:   printf("%s\n", GetLangOpName(TREE_N->LANG_VAL));    break;
+        default: break;
     }
 }
 
@@ -225,7 +161,9 @@ void WriteCall(asm_context *context)
 {
     CheckContext(context);
 
-    int size_func = GetFuncSize(TREE_N->left->VAR_VAL, FUNCS_N);
+    char *cur_func = CUR_FUNC;
+    int size_func = GetFuncSize(cur_func, FUNCS_N);
+    CUR_FUNC = TREE_N->left->VAR_VAL;
     UpdateBx(context, size_func, px_increase);
 
     node_t *cur = TREE_N;
@@ -237,7 +175,20 @@ void WriteCall(asm_context *context)
     fprintf(FILE_N, "call :%s\n", TREE_N->left->VAR_VAL);
 
     UpdateBx(context, size_func, px_decrease);
+    CUR_FUNC = cur_func;
 }
+
+void WriteReturn(asm_context *context)
+{
+    W_SPACE;
+    if(TREE_N->right->TYPE_N == var_n)
+        fprintf(FILE_N, "push [bx + %i]\n", TREE_N->right->VAR_N_VAL);
+    else
+        fprintf(FILE_N, "push %lg\n", TREE_N->right->NUM_VAL);
+    W_SPACE;
+    fprintf(FILE_N, "ret\n");
+}
+
 
 void WriteDefine(asm_context *context)
 {
@@ -324,7 +275,7 @@ void WriteAssign(asm_context *context)
     if(TREE_N->left != NULL)
     {
         W_SPACE;
-        fprintf(FILE_N, "pop [bx + %i]\n", TREE_N->left->VAR_N_VAL);
+        fprintf(FILE_N, "pop [bx + %i] //get value(assign)\n", TREE_N->left->VAR_N_VAL);
     }
 }
 
@@ -336,64 +287,44 @@ void WriteMathOp(asm_context *context)
     if(TREE_N->TYPE_N != lang_op)
         return;
 
-    if(TREE_N->left != NULL)
-    {
-        if(TREE_N->left->val.type == num)
-        {
-            W_SPACE;
-            fprintf(FILE_N, "push %lg\n", TREE_N->left->NUM_VAL);
-        }
-        else if(TREE_N->left->val.type == var_n)
-        {
-            W_SPACE;
-            fprintf(FILE_N, "push [bx + %i]\n", TREE_N->left->VAR_N_VAL);
-        }
-        else
-        {
-            node_t *tree_now = TREE_N;
-            TREE_N = TREE_N->left;
-            TREE_N = tree_now;
-        }
-    }
-    if(TREE_N->right != NULL)
-    {
-        if(TREE_N->right->val.type == num)
-        {
-            W_SPACE;
-            fprintf(FILE_N, "push %lg\n", TREE_N->right->NUM_VAL);
-        }
-        else if(TREE_N->right->val.type == var_n)
-        {
-            W_SPACE;
-            fprintf(FILE_N, "push [bx + %i]\n", TREE_N->right->VAR_N_VAL);
-        }
-        else
-        {
-            node_t *tree_now = TREE_N;
-            TREE_N = TREE_N->right;
-            WriteMathOp(context);
-            TREE_N = tree_now;
-        }
-    }
+    node_t *tree_now = TREE_N;
+    node_t *left = TREE_N->left;
+    node_t *right = TREE_N->right;
+
+    TREE_N = left;
+    WriteMathOp_internal(context);
+    
+    TREE_N = right;
+    WriteMathOp_internal(context);
+
+    TREE_N = tree_now;
 
     W_SPACE;
     switch(TREE_N->LANG_VAL)
     {
-        case lang_op_add:
-            fprintf(FILE_N, "add\n");
-            break;
+        case lang_op_add:   fprintf(FILE_N, "add\n");  break;
+        case lang_op_sub:   fprintf(FILE_N, "sub\n");  break;
+        case lang_op_mul:   fprintf(FILE_N, "mul\n");  break;
+        case lang_op_div:   fprintf(FILE_N, "div\n");  break;
+    }
+}
 
-        case lang_op_sub:
-            fprintf(FILE_N, "sub\n");
-            break;
-
-        case lang_op_mul:
-            fprintf(FILE_N, "mul\n");
-            break;
-
-        case lang_op_div:
-            fprintf(FILE_N, "div\n");
-            break;
+void WriteMathOp_internal(asm_context *context)
+{
+    if(TREE_N != NULL)
+    {
+        if(TREE_N->val.type == num)
+        {
+            W_SPACE;
+            fprintf(FILE_N, "push %lg\n", TREE_N->NUM_VAL);
+        }
+        else if(TREE_N->val.type == var_n)
+        {
+            W_SPACE;
+            fprintf(FILE_N, "push [bx + %i]\n", TREE_N->VAR_N_VAL);
+        }
+        else
+            WriteMathOp(context);
     }
 }
 
