@@ -1,7 +1,7 @@
 #ifndef MAKE_ASM_CODE_H
 #define MAKE_ASM_CODE_H
 
-#include "../../include/Backend/parser.h"
+#include "../Common/parser.h"
 
 struct asm_context
 {
@@ -36,6 +36,7 @@ void WriteAssign(asm_context *context);
 void WriteMathOp(asm_context *context);
 void WriteMathOp_internal(asm_context *context);
 void WriteIf(asm_context *context);
+void WriteOutput(asm_context *context);
 
 int GetFuncSize(char *func_name, func_t *funcs);
 void UpdateBx(asm_context *context, int size_func, px_action action);

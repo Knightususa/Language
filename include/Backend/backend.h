@@ -3,8 +3,8 @@
 
 #include "../Common/common.h"
 #include "../Common/types.h"
-#include "../Backend/parser.h"
-#include "../Backend/make_asm_code.h"
+#include "../Common/parser.h"
+#include "./make_asm_code.h"
 
 
 #endif

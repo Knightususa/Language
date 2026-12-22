@@ -1,11 +1,13 @@
+push 0
+pop bx
+call :main
+hlt
+
+
 :fibonachi
     pop [bx + 0] //get value(assign)
     push [bx + 0]
     push 1
-    sub
-    push 1
-    push 2
-    add
     jbe :if_0
     jmp :else_0
     :if_0
@@ -15,28 +17,19 @@
 
     push [bx + 0]
     push 1
-    je :if_1
-    jmp :else_1
-    :if_1
-        push 1
-        ret
-    :else_1
-
-    push [bx + 0]
-    push 1
     sub
     pop [bx + 1] //get value(assign)
     push [bx + 0]
     push 2
     sub
     pop [bx + 2] //get value(assign)
+    push [bx + 1] // push args
 
     push bx //update px
     push 6 //update px
     add //update px
     pop bx //update px
 
-    push [bx + 1] // push args
     call :fibonachi
 
     push bx //update px
@@ -45,13 +38,13 @@
     pop bx //update px
 
     pop [bx + 3] //get value(assign)
+    push [bx + 2] // push args
 
     push bx //update px
     push 6 //update px
     add //update px
     pop bx //update px
 
-    push [bx + 2] // push args
     call :fibonachi
 
     push bx //update px
@@ -64,39 +57,27 @@
     push [bx + 4]
     add
     pop [bx + 5] //get value(assign)
-    push 0
+    push [bx + 5]
     ret
 :main
-    push 10
+    in
     pop [bx + 0] //get value(assign)
+    push [bx + 0] // push args
 
     push bx //update px
-    push 6 //update px
+    push 2 //update px
     add //update px
     pop bx //update px
 
-    push [bx + 0] // push args
     call :fibonachi
 
     push bx //update px
-    push 6 //update px
+    push 2 //update px
     sub //update px
     pop bx //update px
 
     pop [bx + 1] //get value(assign)
+    push [bx + 1]
+    out
     push 0
     ret
-
-push bx //update px
-push 6 //update px
-add //update px
-pop bx //update px
-
-call :main
-
-push bx //update px
-push 6 //update px
-sub //update px
-pop bx //update px
-
-hlt

@@ -24,7 +24,7 @@ enum value_type
 
 #define STR(x) #x
 
-  //        name        program_form    is_essential
+  //        name           program_form        is_essential
 
 #define LANG_OP_LIST(X_MACRO)\
     X_MACRO(add,                +,                  1)\
@@ -38,6 +38,8 @@ enum value_type
     X_MACRO(more_eq,            >=,                 1)\
     X_MACRO(less,               <,                  1)\
     X_MACRO(more,               >,                  1)\
+    X_MACRO(input,              input,              1)\
+    X_MACRO(output,             output,             1)\
     X_MACRO(if,                 if,                 1)\
     X_MACRO(else,               else,               1)\
     X_MACRO(while,              while,              1)\
@@ -89,5 +91,10 @@ struct token_t
     node_t *node_p;
     token_t *next;
 };
+
+const char *GetLangOpName(lang_operations operation);
+token_t *CreateToken(value_t value, int column, int line);
+void SetChildren(node_t *parent, node_t *left, node_t *right);
+node_t *CreateNode(value_t value);
 
 #endif

@@ -23,10 +23,13 @@ void MakeAsmCode(const char *file_name, node_t *tree, func_t *funcs)
     if(tree == NULL)
         return;
     FILE *file = safe_fopen(file_name, "w");
-    asm_context context = {.file = file, .tree = tree, .funcs = funcs, .cur_func = funcs[0].name, .if_count = 0, .tabs_n = 0};
+    asm_context context = {.file = file, .tree = tree, .funcs = funcs, .cur_func = NULL, .if_count = 0, .tabs_n = 0};
     
+    fprintf(file, "push 0\n");
+    fprintf(file, "pop bx\n");
+    fprintf(file, "сall :main\n");
+    fprintf(file, "hlt\n\n\n");
     MakeAsmCode_internal(&context);
-    fprintf(file, "hlt\n");
     fclose(file);
 }
 
@@ -35,28 +38,30 @@ void MakeAsmCode_internal(asm_context *context)
     CheckContext(context);
     if(TREE_N == NULL)
         return;
-    PrintVal(context);
+    // PrintVal(context);
 
     if(TREE_N->TYPE_N == lang_op)
     {
         switch(TREE_N->LANG_VAL)
         {   
-            case lang_op_func_connect:      WriteFuncConnect(context);  break;
-            case lang_op_def_var_connect:   WriteDefConnect(context);   break;
-            case lang_op_call_var_connect:  WriteCallConnect(context);  break;
-            case lang_op_connect:           WriteConnect(context);      break;
-            
             case lang_op_add:
             case lang_op_sub:
             case lang_op_mul:
             case lang_op_div:               WriteMathOp(context);       break;
+            
+            case lang_op_output:            WriteOutput(context);       break;
+            case lang_op_if:                WriteIf(context);           break;
 
             case lang_op_assign:
             case lang_op_init:              WriteAssign(context);       break;
-            
-            case lang_op_if:                WriteIf(context);           break;
+
             case lang_op_call:              WriteCall(context);         break;
             case lang_op_return:            WriteReturn(context);       break;
+            
+            case lang_op_call_var_connect:  WriteCallConnect(context);  break;
+            case lang_op_def_var_connect:   WriteDefConnect(context);   break;
+            case lang_op_func_connect:      WriteFuncConnect(context);  break;
+            case lang_op_connect:           WriteConnect(context);      break;
             case lang_op_define:            WriteDefine(context);       break;
         }
     }
@@ -160,26 +165,30 @@ void WriteConnect(asm_context *context)
 void WriteCall(asm_context *context)
 {
     CheckContext(context);
+    if(TREE_N == NULL)
+        return;
 
-    char *cur_func = CUR_FUNC;
-    int size_func = GetFuncSize(cur_func, FUNCS_N);
-    CUR_FUNC = TREE_N->left->VAR_VAL;
-    UpdateBx(context, size_func, px_increase);
+    int size_func = GetFuncSize(CUR_FUNC, FUNCS_N);
 
     node_t *cur = TREE_N;
     TREE_N = TREE_N->right;
     WriteCallConnect(context);
     TREE_N = cur;
+    
+    UpdateBx(context, size_func, px_increase);
 
     W_SPACE;
     fprintf(FILE_N, "call :%s\n", TREE_N->left->VAR_VAL);
 
     UpdateBx(context, size_func, px_decrease);
-    CUR_FUNC = cur_func;
 }
 
 void WriteReturn(asm_context *context)
 {
+    CheckContext(context);
+    if(TREE_N == NULL)
+        return;
+
     W_SPACE;
     if(TREE_N->right->TYPE_N == var_n)
         fprintf(FILE_N, "push [bx + %i]\n", TREE_N->right->VAR_N_VAL);
@@ -193,14 +202,19 @@ void WriteReturn(asm_context *context)
 void WriteDefine(asm_context *context)
 {
     CheckContext(context);
+    if(TREE_N == NULL)
+        return;
 
     W_SPACE;
-    fprintf(FILE_N, ":%s\n", TREE_N->left->VAR_VAL);
+    char *cur_func = CUR_FUNC;
+    CUR_FUNC = TREE_N->left->VAR_VAL;
+    fprintf(FILE_N, ":%s\n", CUR_FUNC);
     TABS_N++;
 
     TREE_N = TREE_N->right;
     MakeAsmCode_internal(context);
 
+    CUR_FUNC = cur_func;
     TABS_N--;
 }
 
@@ -216,6 +230,8 @@ void WriteTabs(FILE *file, int tabs_n)
 void UpdateBx(asm_context *context, int size_func, px_action action)
 {
     CheckContext(context);
+    if(size_func == 0)
+        return;
 
     fprintf(FILE_N, "\n");
     W_SPACE;
@@ -244,6 +260,8 @@ void UpdateBx(asm_context *context, int size_func, px_action action)
 void WriteAssign(asm_context *context)
 {
     CheckContext(context);
+    if(TREE_N == NULL)
+        return;
 
     if(TREE_N->right != NULL)
     {
@@ -264,6 +282,11 @@ void WriteAssign(asm_context *context)
             WriteCall(context);
             TREE_N = tree_now;
         }
+        else if(TREE_N->right->TYPE_N == lang_op && TREE_N->right->LANG_VAL == lang_op_input)
+        {
+            W_SPACE;
+            fprintf(FILE_N, "in\n");
+        }
         else
         {
             node_t *tree_now = TREE_N;
@@ -283,6 +306,8 @@ void WriteAssign(asm_context *context)
 void WriteMathOp(asm_context *context)
 {
     CheckContext(context);
+    if(TREE_N == NULL)
+        return;
 
     if(TREE_N->TYPE_N != lang_op)
         return;
@@ -311,6 +336,7 @@ void WriteMathOp(asm_context *context)
 
 void WriteMathOp_internal(asm_context *context)
 {
+    CheckContext(context);
     if(TREE_N != NULL)
     {
         if(TREE_N->val.type == num)
@@ -325,6 +351,22 @@ void WriteMathOp_internal(asm_context *context)
         }
         else
             WriteMathOp(context);
+    }
+}
+
+void WriteOutput(asm_context *context)
+{
+    CheckContext(context);
+
+    if(TREE_N == NULL || TREE_N->right == NULL)
+        return;
+    
+    if(TREE_N->right->TYPE_N == var_n)
+    {
+        W_SPACE;
+        fprintf(FILE_N, "push [bx + %i]\n", TREE_N->right->VAR_N_VAL);
+        W_SPACE;
+        fprintf(FILE_N, "out\n");
     }
 }
 
@@ -358,10 +400,8 @@ void WriteIf(asm_context *context)
         (IF_N)++;
         TABS_N++;
 
-        node_t *tree_now = TREE_N;
         TREE_N = TREE_N->right;
         MakeAsmCode_internal(context);
-        TREE_N = tree_now;
         TABS_N--;
         
         W_SPACE;
@@ -371,18 +411,19 @@ void WriteIf(asm_context *context)
 
 int GetFuncSize(char *func_name, func_t *funcs)
 {
-    yaissert(func_name);
+    if(func_name == NULL)
+        return 0;
     yaissert(funcs);
 
     for(int i = 0; i < MAX_N_FUNC; i++)
     {
         if(funcs[i].name == NULL)
-            return -1;
+            return 0;
 
         if(strcmp(funcs[i].name, func_name) == 0)
             return funcs[i].size;
     }
-    return -1;
+    return 0;
 }
 
 void CheckContext(asm_context *context)

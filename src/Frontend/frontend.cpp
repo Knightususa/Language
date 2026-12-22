@@ -4,7 +4,7 @@ int main()
 {
     const char *str = ReadFile("./in_files/test.txt");
     token_t *token = SplitOnTokens(str);
-    PrintTokensChain(token);
+    // PrintTokensChain(token);
 
     node_t *root = GetG(token);
     MkDotFileMathTree("./out_files/out.dot", root);

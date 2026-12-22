@@ -6,156 +6,130 @@ splines = line
 
 
 	node [fillcolor = "#78a5728b"]
-	1536875452512 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
-	1536875451696 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
-	1536875451168 [label = "{<type> OP  | <value> define}", color = "#18afeb"]
-	1536875446816 [label = "{<type> VAR | <value> fibonachi}", color = "#ffffff"]
-	1536875451456 [label = "{<type> OP  | <value> _FUNC_CONNECT_}", color = "#18afeb"]
-	1536875440064 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
-	1536875445712 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
-	1536875451840 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
-	1536875451504 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
-	1536875439632 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
-	1536875441120 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
-	1536875440448 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
-	1536875440400 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
-	1536875440352 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
-	1536875440736 [label = "{<type> OP  | <value> if}", color = "#18afeb"]
-	1536875441312 [label = "{<type> OP  | <value> \<=}", color = "#18afeb"]
-	1536875440928 [label = "{<type> OP  | <value> -}", color = "#18afeb"]
-	1536875446672 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
-	1536875447152 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
-	1536875441456 [label = "{<type> OP  | <value> +}", color = "#18afeb"]
-	1536875445616 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
-	1536875446048 [label = "{<type> NUM | <value> 2}", color = "#a33030"]
-	1536875440112 [label = "{<type> OP  | <value> return}", color = "#18afeb"]
-	1536875446576 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
-	1536875441072 [label = "{<type> OP  | <value> if}", color = "#18afeb"]
-	1536875440976 [label = "{<type> OP  | <value> ==}", color = "#18afeb"]
-	1536875445952 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
-	1536875446240 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
-	1536875440160 [label = "{<type> OP  | <value> return}", color = "#18afeb"]
-	1536875446336 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
-	1536875440784 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
-	1536875446864 [label = "{<type> VAR_N | <value> 1}", color = "#ffffff"]
-	1536875440208 [label = "{<type> OP  | <value> -}", color = "#18afeb"]
-	1536875447008 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
-	1536875437328 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
-	1536875441504 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
-	1536875436752 [label = "{<type> VAR_N | <value> 2}", color = "#ffffff"]
-	1536875440256 [label = "{<type> OP  | <value> -}", color = "#18afeb"]
-	1536875436272 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
-	1536875436080 [label = "{<type> NUM | <value> 2}", color = "#a33030"]
-	1536875440496 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
-	1536875437232 [label = "{<type> VAR_N | <value> 3}", color = "#ffffff"]
-	1536875439584 [label = "{<type> OP  | <value> call}", color = "#18afeb"]
-	1536875437280 [label = "{<type> VAR | <value> fibonachi}", color = "#ffffff"]
-	1536875436464 [label = "{<type> VAR_N | <value> 1}", color = "#ffffff"]
-	1536875441168 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
-	1536875436176 [label = "{<type> VAR_N | <value> 4}", color = "#ffffff"]
-	1536875441360 [label = "{<type> OP  | <value> call}", color = "#18afeb"]
-	1536875435696 [label = "{<type> VAR | <value> fibonachi}", color = "#ffffff"]
-	1536875435744 [label = "{<type> VAR_N | <value> 2}", color = "#ffffff"]
-	1536875451120 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
-	1536875436608 [label = "{<type> VAR_N | <value> 5}", color = "#ffffff"]
-	1536875441264 [label = "{<type> OP  | <value> +}", color = "#18afeb"]
-	1536875437136 [label = "{<type> VAR_N | <value> 3}", color = "#ffffff"]
-	1536875436032 [label = "{<type> VAR_N | <value> 4}", color = "#ffffff"]
-	1536875451792 [label = "{<type> OP  | <value> return}", color = "#18afeb"]
-	1536875451552 [label = "{<type> OP  | <value> +}", color = "#18afeb"]
-	1536875435984 [label = "{<type> VAR_N | <value> 3}", color = "#ffffff"]
-	1536875435600 [label = "{<type> VAR_N | <value> 4}", color = "#ffffff"]
-	1536875451648 [label = "{<type> OP  | <value> define}", color = "#18afeb"]
-	1536875436704 [label = "{<type> VAR | <value> main}", color = "#ffffff"]
-	1536875452752 [label = "{<type> OP  | <value> _FUNC_CONNECT_}", color = "#18afeb"]
-	1536875451888 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
-	1536875451600 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
-	1536875451216 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
-	1536875440544 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
-	1536875441216 [label = "{<type> NUM | <value> 10}", color = "#a33030"]
-	1536875451072 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
-	1536875440304 [label = "{<type> VAR_N | <value> 1}", color = "#ffffff"]
-	1536875452464 [label = "{<type> OP  | <value> call}", color = "#18afeb"]
-	1536875439728 [label = "{<type> VAR | <value> fibonachi}", color = "#ffffff"]
-	1536875439920 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
-	1536875451264 [label = "{<type> OP  | <value> return}", color = "#18afeb"]
-	1536875440640 [label = "{<type> NUM | <value> 0}", color = "#a33030"]
-	1536875451936 [label = "{<type> OP  | <value> call}", color = "#18afeb"]
-	1536875440688 [label = "{<type> VAR | <value> main}", color = "#ffffff"]
+	2439694892064 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	2439694892352 [label = "{<type> OP  | <value> define}", color = "#18afeb"]
+	2439694865392 [label = "{<type> VAR | <value> fibonachi}", color = "#ffffff"]
+	2439694892304 [label = "{<type> OP  | <value> _FUNC_CONNECT_}", color = "#18afeb"]
+	2439694877600 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	2439694867168 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
+	2439694891536 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	2439694892016 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	2439694890912 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	2439694891488 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	2439694892256 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	2439694891728 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	2439694890768 [label = "{<type> OP  | <value> if}", color = "#18afeb"]
+	2439694878176 [label = "{<type> OP  | <value> \<=}", color = "#18afeb"]
+	2439694865296 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
+	2439694865248 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
+	2439694891872 [label = "{<type> OP  | <value> return}", color = "#18afeb"]
+	2439694865440 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
+	2439694892400 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	2439694866352 [label = "{<type> VAR_N | <value> 1}", color = "#ffffff"]
+	2439694892112 [label = "{<type> OP  | <value> -}", color = "#18afeb"]
+	2439694865536 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
+	2439694865776 [label = "{<type> NUM | <value> 1}", color = "#a33030"]
+	2439694890672 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	2439694866544 [label = "{<type> VAR_N | <value> 2}", color = "#ffffff"]
+	2439694890720 [label = "{<type> OP  | <value> -}", color = "#18afeb"]
+	2439694865632 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
+	2439694865728 [label = "{<type> NUM | <value> 2}", color = "#a33030"]
+	2439694891632 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	2439694867120 [label = "{<type> VAR_N | <value> 3}", color = "#ffffff"]
+	2439694890816 [label = "{<type> OP  | <value> call}", color = "#18afeb"]
+	2439694865824 [label = "{<type> VAR | <value> fibonachi}", color = "#ffffff"]
+	2439694865968 [label = "{<type> VAR_N | <value> 1}", color = "#ffffff"]
+	2439694892208 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	2439694866256 [label = "{<type> VAR_N | <value> 4}", color = "#ffffff"]
+	2439694891680 [label = "{<type> OP  | <value> call}", color = "#18afeb"]
+	2439694878464 [label = "{<type> VAR | <value> fibonachi}", color = "#ffffff"]
+	2439694877936 [label = "{<type> VAR_N | <value> 2}", color = "#ffffff"]
+	2439694890624 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	2439694878080 [label = "{<type> VAR_N | <value> 5}", color = "#ffffff"]
+	2439694892544 [label = "{<type> OP  | <value> +}", color = "#18afeb"]
+	2439694878656 [label = "{<type> VAR_N | <value> 3}", color = "#ffffff"]
+	2439694877696 [label = "{<type> VAR_N | <value> 4}", color = "#ffffff"]
+	2439694892448 [label = "{<type> OP  | <value> return}", color = "#18afeb"]
+	2439694879184 [label = "{<type> VAR_N | <value> 5}", color = "#ffffff"]
+	2439694891008 [label = "{<type> OP  | <value> define}", color = "#18afeb"]
+	2439694878512 [label = "{<type> VAR | <value> main}", color = "#ffffff"]
+	2439694890864 [label = "{<type> OP  | <value> _FUNC_CONNECT_}", color = "#18afeb"]
+	2439694891824 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	2439694891248 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	2439694891152 [label = "{<type> OP  | <value> _CONNECT_}", color = "#18afeb"]
+	2439694891776 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	2439694879280 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
+	2439694877792 [label = "{<type> OP  | <value> input}", color = "#18afeb"]
+	2439694892160 [label = "{<type> OP  | <value> var}", color = "#18afeb"]
+	2439694878944 [label = "{<type> VAR_N | <value> 1}", color = "#ffffff"]
+	2439694892496 [label = "{<type> OP  | <value> call}", color = "#18afeb"]
+	2439694878896 [label = "{<type> VAR | <value> fibonachi}", color = "#ffffff"]
+	2439694878560 [label = "{<type> VAR_N | <value> 0}", color = "#ffffff"]
+	2439694890960 [label = "{<type> OP  | <value> output}", color = "#18afeb"]
+	2439694878608 [label = "{<type> VAR_N | <value> 1}", color = "#ffffff"]
+	2439694891104 [label = "{<type> OP  | <value> return}", color = "#18afeb"]
+	2439694879424 [label = "{<type> NUM | <value> 0}", color = "#a33030"]
 
-	1536875452512 -> 1536875451696
-	1536875452512 -> 1536875451936
-	1536875451696 -> 1536875451168
-	1536875451696 -> 1536875451648
-	1536875451168 -> 1536875446816
-	1536875451168 -> 1536875451456
-	1536875451456 -> 1536875440064
-	1536875451456 -> 1536875451840
-	1536875440064 -> 1536875445712
-	1536875451840 -> 1536875451504
-	1536875451840 -> 1536875451792
-	1536875451504 -> 1536875439632
-	1536875451504 -> 1536875451120
-	1536875439632 -> 1536875441120
-	1536875439632 -> 1536875441168
-	1536875441120 -> 1536875440448
-	1536875441120 -> 1536875440496
-	1536875440448 -> 1536875440400
-	1536875440448 -> 1536875441504
-	1536875440400 -> 1536875440352
-	1536875440400 -> 1536875440784
-	1536875440352 -> 1536875440736
-	1536875440352 -> 1536875441072
-	1536875440736 -> 1536875441312
-	1536875440736 -> 1536875440112
-	1536875441312 -> 1536875440928
-	1536875441312 -> 1536875441456
-	1536875440928 -> 1536875446672
-	1536875440928 -> 1536875447152
-	1536875441456 -> 1536875445616
-	1536875441456 -> 1536875446048
-	1536875440112 -> 1536875446576
-	1536875441072 -> 1536875440976
-	1536875441072 -> 1536875440160
-	1536875440976 -> 1536875445952
-	1536875440976 -> 1536875446240
-	1536875440160 -> 1536875446336
-	1536875440784 -> 1536875446864
-	1536875440784 -> 1536875440208
-	1536875440208 -> 1536875447008
-	1536875440208 -> 1536875437328
-	1536875441504 -> 1536875436752
-	1536875441504 -> 1536875440256
-	1536875440256 -> 1536875436272
-	1536875440256 -> 1536875436080
-	1536875440496 -> 1536875437232
-	1536875440496 -> 1536875439584
-	1536875439584 -> 1536875437280
-	1536875439584 -> 1536875436464
-	1536875441168 -> 1536875436176
-	1536875441168 -> 1536875441360
-	1536875441360 -> 1536875435696
-	1536875441360 -> 1536875435744
-	1536875451120 -> 1536875436608
-	1536875451120 -> 1536875441264
-	1536875441264 -> 1536875437136
-	1536875441264 -> 1536875436032
-	1536875451792 -> 1536875451552
-	1536875451552 -> 1536875435984
-	1536875451552 -> 1536875435600
-	1536875451648 -> 1536875436704
-	1536875451648 -> 1536875452752
-	1536875452752 -> 1536875451888
-	1536875451888 -> 1536875451600
-	1536875451888 -> 1536875451264
-	1536875451600 -> 1536875451216
-	1536875451600 -> 1536875451072
-	1536875451216 -> 1536875440544
-	1536875451216 -> 1536875441216
-	1536875451072 -> 1536875440304
-	1536875451072 -> 1536875452464
-	1536875452464 -> 1536875439728
-	1536875452464 -> 1536875439920
-	1536875451264 -> 1536875440640
-	1536875451936 -> 1536875440688
+	2439694892064 -> 2439694892352
+	2439694892064 -> 2439694891008
+	2439694892352 -> 2439694865392
+	2439694892352 -> 2439694892304
+	2439694892304 -> 2439694877600
+	2439694892304 -> 2439694891536
+	2439694877600 -> 2439694867168
+	2439694891536 -> 2439694892016
+	2439694891536 -> 2439694892448
+	2439694892016 -> 2439694890912
+	2439694892016 -> 2439694890624
+	2439694890912 -> 2439694891488
+	2439694890912 -> 2439694892208
+	2439694891488 -> 2439694892256
+	2439694891488 -> 2439694891632
+	2439694892256 -> 2439694891728
+	2439694892256 -> 2439694890672
+	2439694891728 -> 2439694890768
+	2439694891728 -> 2439694892400
+	2439694890768 -> 2439694878176
+	2439694890768 -> 2439694891872
+	2439694878176 -> 2439694865296
+	2439694878176 -> 2439694865248
+	2439694891872 -> 2439694865440
+	2439694892400 -> 2439694866352
+	2439694892400 -> 2439694892112
+	2439694892112 -> 2439694865536
+	2439694892112 -> 2439694865776
+	2439694890672 -> 2439694866544
+	2439694890672 -> 2439694890720
+	2439694890720 -> 2439694865632
+	2439694890720 -> 2439694865728
+	2439694891632 -> 2439694867120
+	2439694891632 -> 2439694890816
+	2439694890816 -> 2439694865824
+	2439694890816 -> 2439694865968
+	2439694892208 -> 2439694866256
+	2439694892208 -> 2439694891680
+	2439694891680 -> 2439694878464
+	2439694891680 -> 2439694877936
+	2439694890624 -> 2439694878080
+	2439694890624 -> 2439694892544
+	2439694892544 -> 2439694878656
+	2439694892544 -> 2439694877696
+	2439694892448 -> 2439694879184
+	2439694891008 -> 2439694878512
+	2439694891008 -> 2439694890864
+	2439694890864 -> 2439694891824
+	2439694891824 -> 2439694891248
+	2439694891824 -> 2439694891104
+	2439694891248 -> 2439694891152
+	2439694891248 -> 2439694890960
+	2439694891152 -> 2439694891776
+	2439694891152 -> 2439694892160
+	2439694891776 -> 2439694879280
+	2439694891776 -> 2439694877792
+	2439694892160 -> 2439694878944
+	2439694892160 -> 2439694892496
+	2439694892496 -> 2439694878896
+	2439694892496 -> 2439694878560
+	2439694890960 -> 2439694878608
+	2439694891104 -> 2439694879424
 }

@@ -1,0 +1,31 @@
+in
+pop ax
+call :fibonachi
+push bx
+out
+hlt
+
+:fibonachi
+
+    //if1 
+    push ax 
+    push 2s
+    ja :else1
+        push 1
+        pop bx
+        ret
+
+    :else1
+        push ax + -1
+        push ax + -2
+
+        pop ax
+        call :fibonachi
+
+        pop ax
+        push bx
+        call :fibonachi
+        push bx
+        add
+        pop bx
+        ret

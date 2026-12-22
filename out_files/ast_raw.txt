@@ -6,6 +6,6 @@ fibonachi
 4 | r1
 5 | sum
 main
-0 | in
+0 | N
 1 | s
-(_CONNECT_(_CONNECT_(define({fibonachi})(_FUNC_CONNECT_(var([0])())(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(if(<=(-([0])(1))(+(1)(2)))(return()(1)))(if(==([0])(1))(return()(1))))(var([1])(-([0])(1))))(var([2])(-([0])(2))))(var([3])(call({fibonachi})([1]))))(var([4])(call({fibonachi})([2]))))(var([5])(+([3])([4]))))(return()(+([3])([4]))))))(define({main})(_FUNC_CONNECT_()(_CONNECT_(_CONNECT_(var([0])(10))(var([1])(call({fibonachi})([0]))))(return()(0))))))(call({main})()))
+(_CONNECT_(define({fibonachi})(_FUNC_CONNECT_(var([0])())(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(_CONNECT_(if(<=([0])(1))(return()(1)))(var([1])(-([0])(1))))(var([2])(-([0])(2))))(var([3])(call({fibonachi})([1]))))(var([4])(call({fibonachi})([2]))))(var([5])(+([3])([4]))))(return()([5])))))(define({main})(_FUNC_CONNECT_()(_CONNECT_(_CONNECT_(_CONNECT_(var([0])(input()()))(var([1])(call({fibonachi})([0]))))(output()([1])))(return()(0))))))

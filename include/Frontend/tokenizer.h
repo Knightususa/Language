@@ -28,10 +28,7 @@ struct tokenizer_context
     int line;
 };
 
-token_t *CreateToken(value_t value, int column, int line);
 token_t *SplitOnTokens(const char *str);
-
-const char *GetLangOpName(lang_operations operation);
 
 token_t *ParserLangOp(tokenizer_context *context);
 token_t *ParserNumber(tokenizer_context *context);

@@ -5,30 +5,6 @@
 #define LINE_START_T context->line_start
 #define LINE_T context->line
 
-token_t *CreateToken(value_t value, int column, int line)
-{
-    token_t *token = (token_t *)safe_calloc(1, sizeof(token_t));
-    if(token == NULL)
-        printf(_RED "Can't allocate memory for token\n" _RESET);  
-
-    node_t *node_p = (node_t *)safe_calloc(1, sizeof(node_t)); 
-    if(node_p == NULL)
-        printf(_RED "Can't allocate memory for node\n" _RESET);  
-    token->node_p = node_p;
-
-    token->column = column;
-    token->line = line;
-    token->next = NULL;
-    
-    token->node_p->val.type = value.type;
-    token->node_p->val.val.raw = value.val.raw;
-    token->node_p->parent = NULL;
-    token->node_p->left = NULL;
-    token->node_p->right = NULL;
-
-    return token;
-}
-
 token_t *SplitOnTokens(const char *str)
 {
     yaissert(str);
@@ -231,19 +207,6 @@ token_t *ParserVar(tokenizer_context *context)
 }
 // вайбкод->
 //TODO капипаст
-const char *GetLangOpName(lang_operations operation)
-{
-    switch(operation)
-    {
-        #define X_MACRO(name, program_form, is_essential) case lang_op_##name: return #program_form;
-        LANG_OP_LIST(X_MACRO)
-        #undef X_MACRO
-        case lang_op_count:
-        default:
-            printf(_RED "Invalid lang op %i\n" _RESET, operation);
-            return NULL;
-    }
-}
 
 void PrintTokensChain(token_t * const token) //TODO const
 {

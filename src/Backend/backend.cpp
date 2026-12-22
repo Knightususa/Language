@@ -8,5 +8,5 @@ int main()
     CompileDotFile("./out_files/ast_backend.dot",
                    "./out_files/ast_backend.svg");
 
-    MakeAsmCode("./out_files/processor.txt", root, funcs);
+    MakeAsmCode("./Code_txt/processor.txt", root, funcs);
 }

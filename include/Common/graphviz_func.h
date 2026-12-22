@@ -3,7 +3,6 @@
 
 #include <math.h>
 #include "./types.h"
-#include "../Frontend/tokenizer.h"
 
 void MkDotFileMathTree(const char *file_name, const node_t *tree);
 void WriteGraphSettings(FILE *file);
